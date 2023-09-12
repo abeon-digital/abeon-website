@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ComponentProps, Fragment, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
-import { MenuItem } from "./CustomersActionMenu";
+import { MenuItem } from "./StudentsActionMenu";
 
 const certificateFormValidation = z.object({
   duration: z.string().min(1, "Informe a duração"),
@@ -18,16 +18,16 @@ const certificateFormValidation = z.object({
 
 type FormData = z.infer<typeof certificateFormValidation>;
 
-type CertificateCustomerProps = ComponentProps<"div"> & {
+type CertificateStudentProps = ComponentProps<"div"> & {
   item: MenuItem;
   customer: Customer;
 };
 
-export function CertificateCustomer({
+export function CertificateStudent({
   item,
   customer,
   ...props
-}: CertificateCustomerProps) {
+}: CertificateStudentProps) {
   const { refetch: certificateStudent } = useQuery(
     StudentCourseCompletationDocument,
     { skip: true }
@@ -122,7 +122,7 @@ export function CertificateCustomer({
                     as="h3"
                     className="text-lg font-medium leading-6"
                   >
-                    Certificar cliente
+                    Certificar aluno
                   </Dialog.Title>
                   <form
                     className="mt-2 mb-8"
@@ -157,7 +157,7 @@ export function CertificateCustomer({
                         <Button
                           className="w-fit flex-grow"
                           onClick={closeModal}
-                          loading={isSubmitting}
+                          disabled={isSubmitting}
                           type="button"
                         >
                           Certificação padrão

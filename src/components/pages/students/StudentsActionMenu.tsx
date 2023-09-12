@@ -6,7 +6,7 @@ import {
   EllipsisVerticalIcon,
 } from "@heroicons/react/20/solid";
 import { Fragment } from "react";
-import { CertificateCustomer } from "./CertificateCustomer";
+import { CertificateStudent } from "./CertificateStudent";
 
 const MENU_ITEMS = [
   {
@@ -22,7 +22,7 @@ type CustomersActionMenuProps = {
   customer: Customer;
 };
 
-export function CustomersActionMenu({ customer }: CustomersActionMenuProps) {
+export function StudentsActionMenu({ customer }: CustomersActionMenuProps) {
   return (
     <div className="">
       <Popover className="relative">
@@ -45,7 +45,7 @@ export function CustomersActionMenu({ customer }: CustomersActionMenuProps) {
                   <ul className="">
                     {MENU_ITEMS.map((item) => (
                       <li key={item.name}>
-                        <CertificateCustomer customer={customer} item={item} />
+                        <CertificateStudent customer={customer} item={item} />
                       </li>
                     ))}
                   </ul>

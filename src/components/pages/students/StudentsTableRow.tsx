@@ -2,14 +2,14 @@ import { TableData } from "@/components/common/table/TableData";
 import { SearchCustomersQuery } from "@/gql/graphql";
 import dayjs from "dayjs";
 import { ComponentProps } from "react";
-import { CustomersActionMenu } from "./CustomersActionMenu";
+import { StudentsActionMenu } from "./StudentsActionMenu";
 
 type TableRowProps = ComponentProps<"tr"> & {
   customer: SearchCustomersQuery["searchCustomers"]["customers"][0];
   rounded?: boolean;
 };
 
-export function CustomersTableRow({
+export function StudentsTableRow({
   customer,
   rounded,
   ...props
@@ -29,7 +29,7 @@ export function CustomersTableRow({
           : null}
       </TableData>
       <TableData rounded={rounded} className="text-center">
-        <CustomersActionMenu customer={customer} />
+        <StudentsActionMenu customer={customer} />
       </TableData>
     </tr>
   );

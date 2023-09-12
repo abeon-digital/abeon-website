@@ -2,7 +2,7 @@
 
 import { SearchInput } from "@/components/common/SearchInput";
 import { TableHead } from "@/components/common/table/TableHead";
-import { CustomersTableRow } from "@/components/pages/customers/CustomersTableRow";
+import { StudentsTableRow } from "@/components/pages/students/StudentsTableRow";
 import { SearchCustomersDocument } from "@/gql/graphql";
 import useIsAuth from "@/utils/useIsAuth";
 import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
@@ -18,7 +18,7 @@ type FormData = z.infer<typeof searchFormValidation>;
 
 export const revalidate = 10;
 
-export default function CustomersPage() {
+export default function StudentsPage() {
   useIsAuth();
 
   const subscribe = useForm<FormData>({
@@ -54,7 +54,7 @@ export default function CustomersPage() {
     <main className="flex min-h-screen items-center flex-col p-24 bg-white dark:bg-zinc-950 w-full">
       <div className="max-w-7xl w-full">
         <header className="mb-5">
-          <h1 className="text-2xl font-bold">Clientes</h1>
+          <h1 className="text-2xl font-bold">Alunos</h1>
         </header>
         <nav className="mb-10 flex flex-row justify-between">
           <form onSubmit={handleSubmit(handleSearchCustomers)}>
@@ -87,7 +87,7 @@ export default function CustomersPage() {
           </thead>
           <tbody>
             {data?.searchCustomers.customers.map((customer, index) => (
-              <CustomersTableRow
+              <StudentsTableRow
                 key={customer.id}
                 customer={customer}
                 rounded={index + 1 === data.searchCustomers.customers.length}
