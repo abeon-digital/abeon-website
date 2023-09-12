@@ -1,0 +1,13 @@
+query GetProductInfo {
+  getProductInfo {
+    productInfo {
+      name
+      value
+      maxInstallmentCount
+      promoLastPrice
+      promoDiscount
+      promoTitle
+      promoExpiration
+    }
+  }
+}

@@ -1,0 +1,9 @@
+mutation Authenticate($input: AuthenticateInput!) {
+  authenticate(input: $input) {
+    error {
+      message
+      code
+    }
+    token
+  }
+}

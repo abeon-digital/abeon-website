@@ -1,0 +1,17 @@
+query SearchCustomers($input: SearchCustomersInput!) {
+  searchCustomers(input: $input) {
+    customers {
+      id
+      name
+      email
+      cpf
+      ticket
+      createdAt
+      completedAt
+      certificationId
+      renach
+    }
+    customersTotal
+    customersCount
+  }
+}

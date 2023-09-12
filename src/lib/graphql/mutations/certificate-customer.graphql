@@ -1,0 +1,8 @@
+query StudentCourseCompletation($input: StudentCourseCompletationInput!) {
+  studentCourseCompletation(input: $input) {
+    error {
+      code
+      message
+    }
+  }
+}
