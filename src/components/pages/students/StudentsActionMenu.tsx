@@ -6,12 +6,11 @@ import {
   EllipsisVerticalIcon,
 } from "@heroicons/react/20/solid";
 import { Fragment } from "react";
-import { CertificateStudent } from "./CertificateStudent";
+import { CertificateStudentForm } from "./CertificateStudentForm";
 
 const MENU_ITEMS = [
   {
     name: "Certificar",
-    onClick: () => alert("oooo"),
     icon: AcademicCapIcon,
   },
 ];
@@ -20,13 +19,17 @@ export type MenuItem = (typeof MENU_ITEMS)[0];
 
 type CustomersActionMenuProps = {
   customer: Customer;
+  onCertificateSuccess?: VoidFunction;
 };
 
-export function StudentsActionMenu({ customer }: CustomersActionMenuProps) {
+export function StudentsActionMenu({
+  customer,
+  onCertificateSuccess,
+}: CustomersActionMenuProps) {
   return (
     <div className="">
       <Popover className="relative">
-        {() => (
+        {({ close }) => (
           <>
             <Popover.Button className="hover:bg-zinc-200 dark:hover:bg-zinc-900 transition-all cursor-pointer rounded-full focus:ring-zinc-200 dark:focus:ring-zinc-900">
               <EllipsisVerticalIcon className="h-6 w-6 m-1" />
@@ -45,7 +48,14 @@ export function StudentsActionMenu({ customer }: CustomersActionMenuProps) {
                   <ul className="">
                     {MENU_ITEMS.map((item) => (
                       <li key={item.name}>
-                        <CertificateStudent customer={customer} item={item} />
+                        <CertificateStudentForm
+                          customer={customer}
+                          item={item}
+                          onSuccess={() => {
+                            onCertificateSuccess?.();
+                            close();
+                          }}
+                        />
                       </li>
                     ))}
                   </ul>

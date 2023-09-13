@@ -7,6 +7,7 @@ import { Dialog, Transition } from "@headlessui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ComponentProps, Fragment, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import { z } from "zod";
 import { MenuItem } from "./StudentsActionMenu";
 
@@ -21,11 +22,13 @@ type FormData = z.infer<typeof certificateFormValidation>;
 type CertificateStudentProps = ComponentProps<"div"> & {
   item: MenuItem;
   customer: Customer;
+  onSuccess?: () => void;
 };
 
-export function CertificateStudent({
+export function CertificateStudentForm({
   item,
   customer,
+  onSuccess,
   ...props
 }: CertificateStudentProps) {
   const { refetch: certificateStudent } = useQuery(
@@ -33,6 +36,8 @@ export function CertificateStudent({
     { skip: true }
   );
   let [isOpen, setIsOpen] = useState(false);
+  let [isSubmittingDefaultValues, setIsSubmittingDefaultValues] =
+    useState(false);
 
   const subscribe = useForm<FormData>({
     resolver: zodResolver(certificateFormValidation),
@@ -42,13 +47,52 @@ export function CertificateStudent({
     formState: { isSubmitting },
   } = subscribe;
 
+  const shouldDisableButton = isSubmittingDefaultValues || isSubmitting;
+
+  function closeModal() {
+    setIsOpen(false);
+  }
+
+  function openModal() {
+    setIsOpen(true);
+  }
+
+  async function handleSubmitDefaultData() {
+    try {
+      setIsSubmittingDefaultValues(true);
+
+      const startDate = formatDate(new Date(customer.createdAt));
+      const endDate = formatDate(new Date());
+
+      const { data } = await certificateStudent({
+        input: {
+          customerId: customer.id,
+          durationHours: "30",
+          endDate,
+          startDate,
+        },
+      });
+
+      const errorMessage = data?.studentCourseCompletation?.error?.message;
+
+      if (errorMessage) {
+        toast.error(errorMessage);
+      } else {
+        toast("🦄 Aluno certificado!");
+        closeModal();
+        onSuccess?.();
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSubmittingDefaultValues(false);
+    }
+  }
+
   async function handleFormSubmit(formData: FormData) {
     try {
       const startDate = formatDate(new Date(formData.startDate));
       const endDate = formatDate(new Date(formData.endDate));
-
-      console.log("startDate: ", startDate);
-      console.log("endDate: ", endDate);
 
       const { data } = await certificateStudent({
         input: {
@@ -59,18 +103,17 @@ export function CertificateStudent({
         },
       });
 
-      console.log(data);
+      const errorMessage = data?.studentCourseCompletation?.error?.message;
+
+      if (errorMessage) {
+        toast.error(errorMessage);
+      } else {
+        toast("🦄 Aluno certificado!");
+        onSuccess?.();
+      }
     } catch (error) {
       console.error(error);
     }
-  }
-
-  function closeModal() {
-    setIsOpen(false);
-  }
-
-  function openModal() {
-    setIsOpen(true);
   }
 
   return (
@@ -156,8 +199,8 @@ export function CertificateStudent({
                       <div className="mt-8 flex flex-row justify-end gap-2">
                         <Button
                           className="w-fit flex-grow"
-                          onClick={closeModal}
-                          disabled={isSubmitting}
+                          onClick={handleSubmitDefaultData}
+                          disabled={shouldDisableButton}
                           type="button"
                         >
                           Certificação padrão
@@ -165,7 +208,7 @@ export function CertificateStudent({
                         <Button
                           className="w-fit flex-grow"
                           type="submit"
-                          loading={isSubmitting}
+                          disabled={shouldDisableButton}
                         >
                           Certificar com dados do formulário
                         </Button>

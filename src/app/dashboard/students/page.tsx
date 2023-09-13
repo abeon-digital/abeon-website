@@ -64,8 +64,12 @@ export default function StudentsPage() {
           </form>
           <aside className="flex items-center justify-center">
             <span>
-              <b>{data.searchCustomers.customersTotal}</b>{" "}
-              {data.searchCustomers.customersTotal > 1
+              <b>
+                {data.searchCustomers.customersCount !== 0
+                  ? data.searchCustomers.customersCount
+                  : "nenhum"}
+              </b>{" "}
+              {data.searchCustomers.customersCount > 1
                 ? "resultados"
                 : "resultado"}
             </span>
@@ -78,6 +82,7 @@ export default function StudentsPage() {
               <TableHead>E-mail</TableHead>
               <TableHead>CPF</TableHead>
               <TableHead>Ticket</TableHead>
+              <TableHead>Certificação</TableHead>
               <TableHead>Criado em</TableHead>
               <TableHead>Certificado em</TableHead>
               <TableHead className="flex items-center justify-center">
@@ -90,6 +95,7 @@ export default function StudentsPage() {
               <StudentsTableRow
                 key={customer.id}
                 customer={customer}
+                onCertificateSuccess={searchCustomers}
                 rounded={index + 1 === data.searchCustomers.customers.length}
               />
             ))}

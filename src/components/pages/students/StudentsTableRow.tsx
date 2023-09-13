@@ -7,11 +7,13 @@ import { StudentsActionMenu } from "./StudentsActionMenu";
 type TableRowProps = ComponentProps<"tr"> & {
   customer: SearchCustomersQuery["searchCustomers"]["customers"][0];
   rounded?: boolean;
+  onCertificateSuccess?: VoidFunction;
 };
 
 export function StudentsTableRow({
   customer,
   rounded,
+  onCertificateSuccess,
   ...props
 }: TableRowProps) {
   return (
@@ -20,6 +22,7 @@ export function StudentsTableRow({
       <TableData>{customer.email}</TableData>
       <TableData>{customer.cpf}</TableData>
       <TableData>{customer.ticket}</TableData>
+      <TableData>{customer.certificationId}</TableData>
       <TableData>
         {dayjs(customer.createdAt).format("DD/MM/YYYY HH:mm")}
       </TableData>
@@ -29,7 +32,10 @@ export function StudentsTableRow({
           : null}
       </TableData>
       <TableData rounded={rounded} className="text-center">
-        <StudentsActionMenu customer={customer} />
+        <StudentsActionMenu
+          onCertificateSuccess={onCertificateSuccess}
+          customer={customer}
+        />
       </TableData>
     </tr>
   );
