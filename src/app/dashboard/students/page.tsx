@@ -1,12 +1,14 @@
 "use client";
 
 import { SearchInput } from "@/components/common/SearchInput";
+import { NavigationButton } from "@/components/common/table/NavigationButton";
 import { TableHead } from "@/components/common/table/TableHead";
 import { StudentsTableRow } from "@/components/pages/students/StudentsTableRow";
 import { SearchCustomersDocument } from "@/gql/graphql";
 import useIsAuth from "@/utils/useIsAuth";
 import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import z from "zod";
 
@@ -16,32 +18,37 @@ const searchFormValidation = z.object({
 
 type FormData = z.infer<typeof searchFormValidation>;
 
+const ITEMS_PER_PAGE = 20;
+
 export const revalidate = 10;
 
 export default function StudentsPage() {
   useIsAuth();
 
-  const subscribe = useForm<FormData>({
-    resolver: zodResolver(searchFormValidation),
-  });
-  const { handleSubmit } = subscribe;
+  const [page, setPage] = useState(1);
   const { refetch: searchCustomers, data } = useSuspenseQuery(
     SearchCustomersDocument,
     {
       variables: {
         input: {
-          page: 1,
+          page,
           query: "",
         },
       },
     }
   );
+  const subscribe = useForm<FormData>({
+    resolver: zodResolver(searchFormValidation),
+  });
+
+  const { handleSubmit, watch } = subscribe;
+  const formData = watch();
 
   async function handleSearchCustomers(data: FormData) {
     try {
       await searchCustomers({
         input: {
-          page: 1,
+          page,
           query: data.search ?? "",
         },
       });
@@ -49,6 +56,13 @@ export default function StudentsPage() {
       console.error(error);
     }
   }
+
+  function handleNavigate(page: number) {
+    setPage(page);
+    handleSearchCustomers(formData);
+  }
+
+  const pages = Math.ceil(data.searchCustomers.customersTotal / ITEMS_PER_PAGE);
 
   return (
     <main className="flex min-h-screen items-center flex-col p-24 bg-white dark:bg-zinc-950 w-full">
@@ -75,7 +89,7 @@ export default function StudentsPage() {
             </span>
           </aside>
         </nav>
-        <table className="w-full border-separate border-spacing-0">
+        <table className="w-full border-separate border-spacing-0 overflow-x-auto">
           <thead>
             <tr>
               <TableHead>Nome</TableHead>
@@ -101,6 +115,35 @@ export default function StudentsPage() {
             ))}
           </tbody>
         </table>
+        <footer className="w-full flex items-center justify-end gap-6 mt-4">
+          <div>
+            <small className="font-medium">
+              página {page} de {pages}
+            </small>
+          </div>
+          <nav className="flex flex-row gap-2">
+            <NavigationButton
+              disabled={page === 1}
+              direction="navigate_start"
+              onClick={() => handleNavigate(1)}
+            />
+            <NavigationButton
+              disabled={page === 1}
+              direction="navigate_previous"
+              onClick={() => handleNavigate(page - 1)}
+            />
+            <NavigationButton
+              direction="navigate_next"
+              disabled={page === pages}
+              onClick={() => handleNavigate(page + 1)}
+            />
+            <NavigationButton
+              direction="navigate_end"
+              disabled={page === pages}
+              onClick={() => handleNavigate(pages)}
+            />
+          </nav>
+        </footer>
       </div>
     </main>
   );
