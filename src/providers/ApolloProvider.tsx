@@ -54,6 +54,21 @@ export function makeClient() {
     credentials: "include",
   });
 
+  if (typeof window === "undefined") {
+    return new NextSSRApolloClient({
+      cache: new NextSSRInMemoryCache(),
+      link:
+        typeof window === "undefined"
+          ? ApolloLink.from([
+              new SSRMultipartLink({
+                stripDefer: true,
+              }),
+              httpLink,
+            ])
+          : ApolloLink.from([httpLink]),
+    });
+  }
+
   const authLink = setContext(async (_, { headers }) => {
     if (window.location.pathname === "/auth/login") return;
 

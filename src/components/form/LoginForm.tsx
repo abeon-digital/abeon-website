@@ -63,7 +63,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit(handleFormSubmit)}>
+    <form onSubmit={handleSubmit(handleFormSubmit)} className="w-full max-w-xs">
       <FormProvider {...subscribe}>
         <Input
           name="password"

@@ -2,10 +2,13 @@
 
 import { LoginForm } from "@/components/form/LoginForm";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function Login() {
   const { push } = useRouter();
   const searchParams = useSearchParams();
+
+  const [isClient, setIsClient] = useState(false);
 
   const next = searchParams.get("next");
 
@@ -15,6 +18,14 @@ export default function Login() {
     } else {
       push("/");
     }
+  }
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return null;
   }
 
   return (

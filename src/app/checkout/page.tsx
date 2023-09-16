@@ -3,6 +3,7 @@
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/common/Input";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import z from "zod";
@@ -23,6 +24,7 @@ const checkoutFormValidation = z.object({
 type FormData = z.infer<typeof checkoutFormValidation>;
 
 export default function CheckoutPage() {
+  const [isClient, setIsClient] = useState(false);
   const subscribe = useForm<FormData>({
     resolver: zodResolver(checkoutFormValidation),
   });
@@ -37,6 +39,14 @@ export default function CheckoutPage() {
     } catch (error) {
       console.error(error);
     }
+  }
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return null;
   }
 
   return (

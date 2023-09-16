@@ -8,7 +8,7 @@ import { SearchCustomersDocument } from "@/gql/graphql";
 import useIsAuth from "@/utils/useIsAuth";
 import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import z from "zod";
 
@@ -25,6 +25,7 @@ export const revalidate = 10;
 export default function StudentsPage() {
   useIsAuth();
 
+  const [isClient, setIsClient] = useState(false);
   const [page, setPage] = useState(1);
   const { refetch: searchCustomers, data } = useSuspenseQuery(
     SearchCustomersDocument,
@@ -35,6 +36,7 @@ export default function StudentsPage() {
           query: "",
         },
       },
+      skip: !isClient,
     }
   );
   const subscribe = useForm<FormData>({
@@ -62,7 +64,17 @@ export default function StudentsPage() {
     handleSearchCustomers(formData);
   }
 
-  const pages = Math.ceil(data.searchCustomers.customersTotal / ITEMS_PER_PAGE);
+  const pages = Math.ceil(
+    data?.searchCustomers?.customersTotal || 0 / ITEMS_PER_PAGE
+  );
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <main className="flex min-h-screen items-center flex-col p-24 bg-white dark:bg-zinc-950 w-full">
@@ -79,11 +91,11 @@ export default function StudentsPage() {
           <aside className="flex items-center justify-center">
             <span>
               <b>
-                {data.searchCustomers.customersCount !== 0
-                  ? data.searchCustomers.customersCount
+                {data?.searchCustomers.customersCount !== 0
+                  ? data?.searchCustomers.customersCount
                   : "nenhum"}
               </b>{" "}
-              {data.searchCustomers.customersCount > 1
+              {data?.searchCustomers?.customersCount || 0 > 1
                 ? "resultados"
                 : "resultado"}
             </span>
