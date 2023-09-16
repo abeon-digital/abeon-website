@@ -72,7 +72,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
           startIcon={LockClosedIcon}
           placeholder="Senha"
         />
-        <Button loading={isSubmitting} className="mt-4 w-full">
+        <Button loading={isSubmitting} className="mt-4 lg:w-full">
           Entrar
         </Button>
       </FormProvider>

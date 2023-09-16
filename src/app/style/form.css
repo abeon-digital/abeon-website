@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .form__section {
+    @apply grid grid-flow-row md:grid-flow-col md:grid-cols-4;
+  }
+
+  .form__section small {
+    @apply uppercase text-2xl md:text-xl text-zinc-600 dark:text-zinc-500;
+
+    font-family: var(--font-bebas-neue);
+  }
+
+  .form__section h2 {
+    @apply uppercase text-3xl md:text-2xl;
+
+    font-family: var(--font-bebas-neue);
+  }
+
+  .form__section > fieldset {
+    @apply md:col-span-3;
+  }
+}

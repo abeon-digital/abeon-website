@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("./form.css");
+
+body {
+  @apply bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50;
+
+  font-family: var(--font-inter);
+}
+
+@layer components {
+  .font-inter {
+    font-family: var(--font-inter);
+  }
+
+  .font-bebas-neue {
+    font-family: var(--font-bebas-neue);
+  }
+}
