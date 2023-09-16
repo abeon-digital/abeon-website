@@ -4,6 +4,7 @@ import { Icon } from "@/@types/Icon";
 import { ErrorMessage } from "@hookform/error-message";
 import { ComponentProps } from "react";
 import { useFormContext } from "react-hook-form";
+import InputMask, { Props } from "react-input-mask";
 import { tv, VariantProps } from "tailwind-variants";
 
 const inputClassName = tv({
@@ -23,12 +24,17 @@ const inputClassName = tv({
   },
 });
 
-type InputProps = ComponentProps<"input"> &
+const containerClassName = tv({
+  base: "flex flex-col",
+});
+
+type InputProps = Omit<Props, "mask"> &
   VariantProps<typeof inputClassName> & {
     startIcon?: Icon;
     name: string;
     label?: string;
     rootClassName?: ComponentProps<"input">["className"];
+    mask?: string;
   };
 
 export function Input({
@@ -40,6 +46,7 @@ export function Input({
   color,
   label,
   style,
+  mask,
   ...props
 }: InputProps) {
   const {
@@ -53,9 +60,9 @@ export function Input({
     window?.matchMedia("(prefers-color-scheme: dark)").matches;
 
   return (
-    <div className={rootClassName}>
+    <div className={containerClassName({ className: rootClassName })}>
       {label ? (
-        <label className="text-zinc-700 dark:text-zinc-300" htmlFor={id}>
+        <label className="text-zinc-700 dark:text-zinc-300 mb-2" htmlFor={id}>
           {label}
         </label>
       ) : null}
@@ -68,20 +75,38 @@ export function Input({
             <StartIcon className="h-6 w-6" />
           </label>
         ) : null}
-        <input
-          id={id}
-          {...register(name)}
-          {...props}
-          className={inputClassName({
-            className,
-            leftIcon: !!startIcon,
-            color,
-          })}
-          style={{
-            colorScheme: isDarkMode ? "dark" : "light",
-            ...style,
-          }}
-        />
+        {mask ? (
+          <InputMask
+            id={id}
+            mask={mask}
+            {...register(name)}
+            {...props}
+            className={inputClassName({
+              className,
+              leftIcon: !!startIcon,
+              color,
+            })}
+            style={{
+              colorScheme: isDarkMode ? "dark" : "light",
+              ...style,
+            }}
+          />
+        ) : (
+          <input
+            id={id}
+            {...register(name)}
+            {...props}
+            className={inputClassName({
+              className,
+              leftIcon: !!startIcon,
+              color,
+            })}
+            style={{
+              colorScheme: isDarkMode ? "dark" : "light",
+              ...style,
+            }}
+          />
+        )}
       </div>
       <ErrorMessage
         errors={errors}

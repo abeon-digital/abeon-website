@@ -10,7 +10,14 @@ import z from "zod";
 const checkoutFormValidation = z.object({
   name: z.string().min(2, "Insira seu nome"),
   surname: z.string().min(2, "Insira seu sobrenome"),
-  address: z.string().min(2, "Insira seu endereço"),
+  cpf: z.string().min(11, "Insira seu CPF"),
+  email: z.string().min(3, "Insira seu e-mail").email("E-mail inválido"),
+  phone: z.string().min(10, "Insira seu telefone"),
+  cep: z.string().min(7, "Insira seu CEP"),
+  address: z.string().min(2, "Informe seu endereço"),
+  number: z.string().min(1, "Informe o número"),
+  neighborhood: z.string().min(1, "Informe seu bairro"),
+  complement: z.string().optional(),
 });
 
 type FormData = z.infer<typeof checkoutFormValidation>;
@@ -34,13 +41,13 @@ export default function CheckoutPage() {
 
   return (
     <main className="flex min-h-screen items-center flex-col bg-white dark:bg-zinc-950 w-full">
-      <header className="flex items-center justify-center w-full bg-zinc-100 dark:bg-zinc-900 py-12">
+      <header className="flex items-center justify-center w-full bg-zinc-100 dark:bg-black py-12">
         <h1 className="text-4xl font-bold uppercase font-bebas-neue tracking-widest font-bebas-neue">
           Pagamento
         </h1>
       </header>
       <div className="max-w-5xl w-full p-4 md:p-12 lg:p-24">
-        <form>
+        <form onSubmit={handleSubmit(handleFormSubmit)}>
           <FormProvider {...subscribe}>
             <div className="flex flex-col gap-10">
               <div className="form__section">
@@ -49,7 +56,7 @@ export default function CheckoutPage() {
                   <h2>Dados pessoais</h2>
                 </aside>
                 <fieldset>
-                  <div className="py-4 grid gap-4 md:grid-cols-2">
+                  <div className="py-7 grid grid-flow-col gap-4 grid-cols-2 md:grid-cols-2">
                     <Input
                       id="name"
                       name="name"
@@ -63,18 +70,31 @@ export default function CheckoutPage() {
                       placeholder="Nakamura"
                     />
                   </div>
-                  <div className="grid gap-4 md:grid-cols-2">
+                  <div className="grid grid-flow-col gap-4 grid-cols-2 md:grid-cols-2">
                     <Input
-                      id="email"
-                      name="email"
-                      label="E-mail"
-                      placeholder="julia@exemplo.com"
+                      id="cpf"
+                      name="cpf"
+                      label="CPF"
+                      placeholder="123.456.789-01"
+                      mask="999.999.999-99"
+                      type="tel"
                     />
                     <Input
                       id="phone"
                       name="phone"
                       label="Telefone"
-                      placeholder="(11) 9987 6543"
+                      placeholder="(11) 9987-6543"
+                      mask="(99) 99999-9999"
+                      type="tel"
+                    />
+                  </div>
+                  <div className="py-7 grid gap-4">
+                    <Input
+                      id="email"
+                      name="email"
+                      label="E-mail"
+                      placeholder="julia@exemplo.com"
+                      type="email"
                     />
                   </div>
                 </fieldset>
@@ -85,20 +105,43 @@ export default function CheckoutPage() {
                   <h2>Endereço</h2>
                 </aside>
                 <fieldset>
-                  <div className="py-4 w-full grid gap-4 md:grid-cols-3">
+                  <div className="py-7 w-full grid gap-4 md:grid-cols-2">
                     <Input
                       id="address"
                       name="address"
                       label="Endereço"
-                      placeholder="Av. Paulista"
-                      rootClassName="md:col-span-2"
+                      placeholder="Avenida Paulista"
                     />
                     <Input
-                      id="number"
-                      name="number"
-                      label="Número"
-                      placeholder="150"
-                      rootClassName="md:col-span-1"
+                      id="neighborhood"
+                      name="neighborhood"
+                      label="Bairro"
+                      placeholder="Bela Vista"
+                    />
+                  </div>
+                  <div className="pb-7 w-full grid gap-4 md:grid-cols-2">
+                    <div className="grid grid-flow-col gap-4 grid-cols-2 md:grid-cols-2">
+                      <Input
+                        id="cep"
+                        name="cep"
+                        label="CEP"
+                        placeholder="12345-012"
+                        type="tel"
+                        mask="99999-999"
+                        rootClassName="grid-span-1"
+                      />
+                      <Input
+                        id="number"
+                        name="number"
+                        label="Número"
+                        placeholder="150"
+                        rootClassName="grid-span-1"
+                      />
+                    </div>
+                    <Input
+                      id="complement"
+                      name="complement"
+                      label="Complemento"
                     />
                   </div>
                 </fieldset>
@@ -106,7 +149,7 @@ export default function CheckoutPage() {
               <div className="form__section">
                 <aside></aside>
                 <fieldset>
-                  <Button>Realizar pagamento</Button>
+                  <Button loading={isSubmitting}>Pagar — R$59,90</Button>
                 </fieldset>
               </div>
             </div>
