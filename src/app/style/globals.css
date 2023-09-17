@@ -18,4 +18,8 @@ body {
   .font-bebas-neue {
     font-family: var(--font-bebas-neue);
   }
+
+  .font-figtree {
+    font-family: var(--font-figtree);
+  }
 }

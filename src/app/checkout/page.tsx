@@ -52,9 +52,7 @@ export default function CheckoutPage() {
   return (
     <main className="flex min-h-screen items-center flex-col bg-white dark:bg-zinc-950 w-full">
       <header className="flex items-center justify-center w-full bg-zinc-100 dark:bg-black py-12">
-        <h1 className="text-4xl font-bold uppercase font-bebas-neue tracking-widest font-bebas-neue">
-          Pagamento
-        </h1>
+        <h1 className="text-2xl uppercase font-semibold">Pagamento</h1>
       </header>
       <div className="max-w-5xl w-full p-4 md:p-12 lg:p-24">
         <form onSubmit={handleSubmit(handleFormSubmit)}>
@@ -66,7 +64,7 @@ export default function CheckoutPage() {
                   <h2>Dados pessoais</h2>
                 </aside>
                 <fieldset>
-                  <div className="py-7 grid grid-flow-col gap-4 grid-cols-2 md:grid-cols-2">
+                  <div className="py-6 grid grid-flow-col gap-4 grid-cols-2 md:grid-cols-2">
                     <Input
                       id="name"
                       name="name"
@@ -98,7 +96,7 @@ export default function CheckoutPage() {
                       type="tel"
                     />
                   </div>
-                  <div className="py-7 grid gap-4">
+                  <div className="py-6 grid gap-4">
                     <Input
                       id="email"
                       name="email"
@@ -115,7 +113,7 @@ export default function CheckoutPage() {
                   <h2>Endereço</h2>
                 </aside>
                 <fieldset>
-                  <div className="py-7 w-full grid gap-4 md:grid-cols-2">
+                  <div className="py-6 w-full grid gap-4 md:grid-cols-2">
                     <Input
                       id="address"
                       name="address"
@@ -156,7 +154,7 @@ export default function CheckoutPage() {
                   </div>
                 </fieldset>
               </div>
-              <div className="form__section">
+              <div className="form__section pb-10">
                 <aside></aside>
                 <fieldset>
                   <Button loading={isSubmitting}>Pagar — R$59,90</Button>

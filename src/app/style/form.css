@@ -8,15 +8,11 @@
   }
 
   .form__section small {
-    @apply uppercase text-2xl md:text-xl text-zinc-600 dark:text-zinc-500;
-
-    font-family: var(--font-bebas-neue);
+    @apply uppercase text-lg md:text-base text-zinc-600 dark:text-zinc-500 font-semibold;
   }
 
   .form__section h2 {
-    @apply uppercase text-3xl md:text-2xl;
-
-    font-family: var(--font-bebas-neue);
+    @apply uppercase text-lg md:text-base font-semibold;
   }
 
   .form__section > fieldset {

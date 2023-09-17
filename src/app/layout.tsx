@@ -2,7 +2,7 @@ import { ApolloWrapper } from "@/providers/ApolloProvider";
 import type { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { bebasNeue, inter } from "./style/fonts";
+import { inter } from "./style/fonts";
 import "./style/globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt">
-      <body className={`${bebasNeue.variable} ${inter.variable}`}>
+      <body className={inter.variable}>
         <ApolloWrapper>{children}</ApolloWrapper>
         <ToastContainer
           position="top-right"
