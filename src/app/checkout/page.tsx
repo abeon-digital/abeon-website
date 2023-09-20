@@ -144,7 +144,7 @@ export default function CheckoutPage() {
                   <h2>Meio de pagamento</h2>
                 </aside>
                 <fieldset>
-                  <div className="py-6 w-full grid gap-4 md:grid-cols-3">
+                  <div className="py-6 w-full grid gap-4 grid-cols-3">
                     <PaymentMethodCard method="pix" />
                     <PaymentMethodCard method="credit_card" />
                     <PaymentMethodCard method="boleto" />
