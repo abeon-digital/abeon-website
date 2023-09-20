@@ -1,7 +1,9 @@
 "use client";
 
+import { PaymentMethodCard } from "@/components/checkout/PaymentMethodCard";
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/common/Input";
+import { LockClosedIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -65,18 +67,8 @@ export default function CheckoutPage() {
                 </aside>
                 <fieldset>
                   <div className="py-6 grid grid-flow-col gap-4 grid-cols-2 md:grid-cols-2">
-                    <Input
-                      id="name"
-                      name="name"
-                      label="Nome"
-                      placeholder="Julia"
-                    />
-                    <Input
-                      id="surname"
-                      name="surname"
-                      label="Sobrenome"
-                      placeholder="Nakamura"
-                    />
+                    <Input id="name" name="name" label="Nome" />
+                    <Input id="surname" name="surname" label="Sobrenome" />
                   </div>
                   <div className="grid grid-flow-col gap-4 grid-cols-2 md:grid-cols-2">
                     <Input
@@ -101,7 +93,6 @@ export default function CheckoutPage() {
                       id="email"
                       name="email"
                       label="E-mail"
-                      placeholder="julia@exemplo.com"
                       type="email"
                     />
                   </div>
@@ -114,17 +105,11 @@ export default function CheckoutPage() {
                 </aside>
                 <fieldset>
                   <div className="py-6 w-full grid gap-4 md:grid-cols-2">
-                    <Input
-                      id="address"
-                      name="address"
-                      label="Endereço"
-                      placeholder="Avenida Paulista"
-                    />
+                    <Input id="address" name="address" label="Endereço" />
                     <Input
                       id="neighborhood"
                       name="neighborhood"
                       label="Bairro"
-                      placeholder="Bela Vista"
                     />
                   </div>
                   <div className="pb-7 w-full grid gap-4 md:grid-cols-2">
@@ -142,7 +127,6 @@ export default function CheckoutPage() {
                         id="number"
                         name="number"
                         label="Número"
-                        placeholder="150"
                         rootClassName="grid-span-1"
                       />
                     </div>
@@ -151,6 +135,27 @@ export default function CheckoutPage() {
                       name="complement"
                       label="Complemento"
                     />
+                  </div>
+                </fieldset>
+              </div>
+              <div className="form__section">
+                <aside>
+                  <small>03</small>
+                  <h2>Meio de pagamento</h2>
+                </aside>
+                <fieldset>
+                  <div className="py-6 w-full grid gap-4 md:grid-cols-3">
+                    <PaymentMethodCard method="pix" />
+                    <PaymentMethodCard method="credit_card" />
+                    <PaymentMethodCard method="boleto" />
+                  </div>
+                  <div>
+                    <span className="font-normal flex gap-1 items-center">
+                      <LockClosedIcon className="h-4 w-4" />
+                      <small className="text-base text-zinc-600 dark:text-zinc-500">
+                        Protegido com criptografia SSL
+                      </small>
+                    </span>
                   </div>
                 </fieldset>
               </div>

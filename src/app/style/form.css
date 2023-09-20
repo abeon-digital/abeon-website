@@ -7,7 +7,7 @@
     @apply grid grid-flow-row md:grid-flow-col md:grid-cols-4;
   }
 
-  .form__section small {
+  .form__section aside > small {
     @apply uppercase text-lg md:text-base text-zinc-600 dark:text-zinc-500 font-semibold;
   }
 

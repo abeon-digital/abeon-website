@@ -2,7 +2,7 @@ import { ApolloWrapper } from "@/providers/ApolloProvider";
 import type { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { inter } from "./style/fonts";
+import { odudoMonoFont } from "./style/fonts";
 import "./style/globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt">
-      <body className={inter.variable}>
+      <body className={odudoMonoFont.variable}>
         <ApolloWrapper>{children}</ApolloWrapper>
         <ToastContainer
           position="top-right"
