@@ -1,6 +1,9 @@
 "use client";
 
-import { PaymentMethodCard } from "@/components/checkout/PaymentMethodCard";
+import {
+  PaymentMethod,
+  PaymentMethodCard,
+} from "@/components/checkout/PaymentMethodCard";
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/common/Input";
 import { LockClosedIcon } from "@heroicons/react/24/outline";
@@ -21,6 +24,7 @@ const checkoutFormValidation = z.object({
   number: z.string().min(1, "Informe o número"),
   neighborhood: z.string().min(1, "Informe seu bairro"),
   complement: z.string().optional(),
+  paymentMethod: z.string(),
 });
 
 type FormData = z.infer<typeof checkoutFormValidation>;
@@ -29,10 +33,14 @@ export default function CheckoutPage() {
   const [isClient, setIsClient] = useState(false);
   const subscribe = useForm<FormData>({
     resolver: zodResolver(checkoutFormValidation),
+    defaultValues: {
+      paymentMethod: "pix",
+    },
   });
   const {
     handleSubmit,
     formState: { isSubmitting },
+    watch,
   } = subscribe;
 
   async function handleFormSubmit({ name }: FormData) {
@@ -105,11 +113,17 @@ export default function CheckoutPage() {
                 </aside>
                 <fieldset>
                   <div className="py-6 w-full grid gap-4 md:grid-cols-2">
-                    <Input id="address" name="address" label="Endereço" />
+                    <Input
+                      id="address"
+                      name="address"
+                      label="Endereço"
+                      placeholder="Avanida Paulista"
+                    />
                     <Input
                       id="neighborhood"
                       name="neighborhood"
                       label="Bairro"
+                      placeholder="Bela Vista"
                     />
                   </div>
                   <div className="pb-7 w-full grid gap-4 md:grid-cols-2">
@@ -144,11 +158,19 @@ export default function CheckoutPage() {
                   <h2>Meio de pagamento</h2>
                 </aside>
                 <fieldset>
-                  <div className="py-6 w-full grid gap-4 grid-cols-3">
-                    <PaymentMethodCard method="pix" />
-                    <PaymentMethodCard method="credit_card" />
-                    <PaymentMethodCard method="boleto" />
-                  </div>
+                  <ul className="py-6 w-full grid gap-4 grid-cols-3">
+                    {(
+                      ["pix", "credit_card", "boleto"] as Array<PaymentMethod>
+                    ).map((paymentMethod, index) => (
+                      <li key={index}>
+                        <PaymentMethodCard
+                          id={`payment-method-${index}`}
+                          name="paymentMethod"
+                          method={paymentMethod}
+                        />
+                      </li>
+                    ))}
+                  </ul>
                   <div>
                     <span className="font-normal flex gap-1 items-center">
                       <LockClosedIcon className="h-4 w-4" />
