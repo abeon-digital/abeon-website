@@ -13,19 +13,67 @@ import { FormProvider, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import z from "zod";
 
-const checkoutFormValidation = z.object({
-  name: z.string().min(2, "Insira seu nome"),
-  surname: z.string().min(2, "Insira seu sobrenome"),
-  cpf: z.string().min(11, "Insira seu CPF"),
-  email: z.string().min(3, "Insira seu e-mail").email("E-mail inválido"),
-  phone: z.string().min(10, "Insira seu telefone"),
-  cep: z.string().min(7, "Insira seu CEP"),
-  address: z.string().min(2, "Informe seu endereço"),
-  number: z.string().min(1, "Informe o número"),
-  neighborhood: z.string().min(1, "Informe seu bairro"),
-  complement: z.string().optional(),
-  paymentMethod: z.string(),
-});
+const checkoutFormValidation = z
+  .object({
+    name: z.string().min(2, "Insira seu nome"),
+    surname: z.string().min(2, "Insira seu sobrenome"),
+    cpf: z.string().min(11, "Insira seu CPF"),
+    email: z.string().min(3, "Insira seu e-mail").email("E-mail inválido"),
+    phone: z.string().min(10, "Insira seu telefone"),
+    cep: z.string().min(7, "Insira seu CEP"),
+    address: z.string().min(2, "Informe seu endereço"),
+    number: z.string().min(1, "Informe o número"),
+    neighborhood: z.string().min(1, "Informe seu bairro"),
+    complement: z.string().optional(),
+    paymentMethod: z.string(),
+    creditCardNumber: z.string().optional(),
+    creditCardHolderName: z.string().optional(),
+    creditCardCVC: z.string().optional(),
+    creditCardExpiryDate: z.string().optional(),
+  })
+  .superRefine(
+    (
+      {
+        paymentMethod,
+        creditCardNumber,
+        creditCardHolderName,
+        creditCardCVC,
+        creditCardExpiryDate,
+      },
+      refinementContext
+    ) => {
+      if (paymentMethod === "credit_card") {
+        if (!creditCardNumber) {
+          refinementContext.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Informe o número do cartão",
+            path: ["creditCardNumber"],
+          });
+        }
+        if (!creditCardHolderName) {
+          refinementContext.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Informe o nome do titular",
+            path: ["creditCardHolderName"],
+          });
+        }
+        if (!creditCardCVC) {
+          refinementContext.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Informe o código",
+            path: ["creditCardCVC"],
+          });
+        }
+        if (!creditCardExpiryDate) {
+          refinementContext.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Informe a data",
+            path: ["creditCardExpiryDate"],
+          });
+        }
+      }
+    }
+  );
 
 type FormData = z.infer<typeof checkoutFormValidation>;
 
@@ -171,6 +219,46 @@ export default function CheckoutPage() {
                       </li>
                     ))}
                   </ul>
+                  {watch("paymentMethod") === "credit_card" ? (
+                    <div className="pb-7 w-full grid gap-4">
+                      <div className="grid grid-flow-col gap-4 grid-cols-3">
+                        <Input
+                          id="creditCardNumber"
+                          name="creditCardNumber"
+                          label="Número do cartão"
+                          placeholder=""
+                          type="tel"
+                          mask="9999 9999 9999 9999"
+                          rootClassName="col-span-2"
+                        />
+                        <Input
+                          id="creditCardExpiryDate"
+                          name="creditCardExpiryDate"
+                          label="Validade"
+                          mask="99/99"
+                          placeholder="05/30"
+                          type="tel"
+                          rootClassName="col-span-1"
+                        />
+                      </div>
+                      <div className="grid grid-flow-col gap-4 grid-cols-3">
+                        <Input
+                          id="creditCardHolderName"
+                          name="creditCardHolderName"
+                          label="Nome do titular"
+                          rootClassName="col-span-2"
+                        />
+                        <Input
+                          id="creditCardCVC"
+                          name="creditCardCVC"
+                          label="CVC/CVV"
+                          type="tel"
+                          maxLength={4}
+                          rootClassName="col-span-1"
+                        />
+                      </div>
+                    </div>
+                  ) : null}
                   <div>
                     <span className="font-normal flex gap-1 items-center">
                       <LockClosedIcon className="h-4 w-4" />

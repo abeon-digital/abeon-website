@@ -47,6 +47,7 @@ export function Input({
   label,
   style,
   mask,
+  maskChar,
   ...props
 }: InputProps) {
   const {
@@ -79,6 +80,7 @@ export function Input({
           <InputMask
             id={id}
             mask={mask}
+            maskChar={maskChar ?? ""}
             {...register(name)}
             {...props}
             className={inputClassName({
