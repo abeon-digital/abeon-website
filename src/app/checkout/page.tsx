@@ -4,8 +4,12 @@ import {
   PaymentMethod,
   PaymentMethodCard,
 } from "@/components/checkout/PaymentMethodCard";
+import { SelectInstallments } from "@/components/checkout/SelectInstallments";
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/common/Input";
+import { GetProductInfoDocument } from "@/gql/graphql";
+import { formatCurrencyBrazilianReal } from "@/utils/formatCurrencyBrazilianReal";
+import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
 import { LockClosedIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
@@ -30,6 +34,7 @@ const checkoutFormValidation = z
     creditCardHolderName: z.string().optional(),
     creditCardCVC: z.string().optional(),
     creditCardExpiryDate: z.string().optional(),
+    creditCardInstallments: z.number().default(1),
   })
   .superRefine(
     (
@@ -79,6 +84,8 @@ type FormData = z.infer<typeof checkoutFormValidation>;
 
 export default function CheckoutPage() {
   const [isClient, setIsClient] = useState(false);
+  const { data } = useSuspenseQuery(GetProductInfoDocument);
+
   const subscribe = useForm<FormData>({
     resolver: zodResolver(checkoutFormValidation),
     defaultValues: {
@@ -88,6 +95,7 @@ export default function CheckoutPage() {
   const {
     handleSubmit,
     formState: { isSubmitting },
+    setValue,
     watch,
   } = subscribe;
 
@@ -257,6 +265,18 @@ export default function CheckoutPage() {
                           rootClassName="col-span-1"
                         />
                       </div>
+                      <div className="grid grid-flow-col gap-4">
+                        <SelectInstallments
+                          onChangeSelect={(option) =>
+                            setValue("creditCardInstallments", option)
+                          }
+                          label="Parcelas"
+                          amount={data.getProductInfo.productInfo.value}
+                          installments={
+                            data.getProductInfo.productInfo.maxInstallmentCount
+                          }
+                        />
+                      </div>
                     </div>
                   ) : null}
                   <div>
@@ -272,7 +292,12 @@ export default function CheckoutPage() {
               <div className="form__section pb-10">
                 <aside></aside>
                 <fieldset>
-                  <Button loading={isSubmitting}>Pagar — R$59,90</Button>
+                  <Button loading={isSubmitting}>
+                    Pagar —{" "}
+                    {formatCurrencyBrazilianReal(
+                      data.getProductInfo.productInfo.value
+                    )}
+                  </Button>
                 </fieldset>
               </div>
             </div>
