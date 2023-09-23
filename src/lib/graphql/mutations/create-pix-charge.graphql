@@ -1,0 +1,10 @@
+mutation CreatePixCharge($input: CreatePixChargeInput!) {
+  createPixCharge(input: $input) {
+    charge {
+      id
+      dueDate
+      status
+      invoiceUrl
+    }
+  }
+}

@@ -65,7 +65,7 @@ export default function StudentsPage() {
   }
 
   const pages = Math.ceil(
-    data?.searchCustomers?.customersTotal || 0 / ITEMS_PER_PAGE
+    (data?.searchCustomers?.customersTotal || 0) / ITEMS_PER_PAGE
   );
 
   useEffect(() => {

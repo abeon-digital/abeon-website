@@ -1,0 +1,11 @@
+mutation CreateBoletoCharge($input: CreateBoletoChargeInput!) {
+  createBoletoCharge(input: $input) {
+    charge {
+      id
+      dueDate
+      status
+      invoiceUrl
+      bankSlipUrl
+    }
+  }
+}

@@ -1,0 +1,10 @@
+mutation CreateCreditCardCharge($input: CreateCreditCardChargeInput!) {
+  createCreditCardCharge(input: $input) {
+    charge {
+      id
+      dueDate
+      status
+      invoiceUrl
+    }
+  }
+}

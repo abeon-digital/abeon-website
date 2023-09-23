@@ -10,6 +10,16 @@ import {
   SSRMultipartLink,
 } from "@apollo/experimental-nextjs-app-support/ssr";
 
+// Array of route prefixes that do not require authentication
+const unauthenticatedRoutePrefixes = ["/checkout", "/auth"];
+
+// Function to check if the current route does not require authentication
+function shouldSkipAuthCheck(route: string) {
+  return unauthenticatedRoutePrefixes.some((prefix) =>
+    route.startsWith(prefix)
+  );
+}
+
 export async function getNewToken() {
   const redirectURL = "/auth/login?next=" + window.location.pathname;
   try {
@@ -70,7 +80,7 @@ export function makeClient() {
   }
 
   const authLink = setContext(async (_, { headers }) => {
-    if (window.location.pathname === "/auth/login") return;
+    if (shouldSkipAuthCheck(window.location.pathname)) return;
 
     // get the authentication token from local storage if it exists
     let token = localStorage.getItem("accessToken");

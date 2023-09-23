@@ -7,8 +7,15 @@ import {
 import { SelectInstallments } from "@/components/checkout/SelectInstallments";
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/common/Input";
-import { GetProductInfoDocument } from "@/gql/graphql";
+import {
+  CreateBoletoChargeDocument,
+  CreateCreditCardChargeDocument,
+  CreateCustomerDocument,
+  CreatePixChargeDocument,
+  GetProductInfoDocument,
+} from "@/gql/graphql";
 import { formatCurrencyBrazilianReal } from "@/utils/formatCurrencyBrazilianReal";
+import { useMutation } from "@apollo/client";
 import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
 import { LockClosedIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -28,7 +35,7 @@ const checkoutFormValidation = z
     address: z.string().min(2, "Informe seu endereço"),
     number: z.string().min(1, "Informe o número"),
     neighborhood: z.string().min(1, "Informe seu bairro"),
-    complement: z.string().optional(),
+    complement: z.string().optional().default(""),
     paymentMethod: z.string(),
     creditCardNumber: z.string().optional(),
     creditCardHolderName: z.string().optional(),
@@ -84,7 +91,11 @@ type FormData = z.infer<typeof checkoutFormValidation>;
 
 export default function CheckoutPage() {
   const [isClient, setIsClient] = useState(false);
-  const { data } = useSuspenseQuery(GetProductInfoDocument);
+  const { data: productInfoData } = useSuspenseQuery(GetProductInfoDocument);
+  const [createCustomer] = useMutation(CreateCustomerDocument);
+  const [createCreditCardCharge] = useMutation(CreateCreditCardChargeDocument);
+  const [createPixCharge] = useMutation(CreatePixChargeDocument);
+  const [createBoletoCharge] = useMutation(CreateBoletoChargeDocument);
 
   const subscribe = useForm<FormData>({
     resolver: zodResolver(checkoutFormValidation),
@@ -99,11 +110,106 @@ export default function CheckoutPage() {
     watch,
   } = subscribe;
 
-  async function handleFormSubmit({ name }: FormData) {
+  async function handleFormSubmit(formData: FormData) {
     try {
-      toast("🦄 Compra concluída!");
-    } catch (error) {
+      const customerFullName = `${formData.name} ${formData.surname}`;
+
+      const { data: createCustomerData } = await createCustomer({
+        variables: {
+          input: {
+            name: customerFullName,
+            email: formData.email,
+            mobilePhone: formData.phone,
+            cpfCnpj: formData.cpf,
+            postalCode: formData.cep,
+            address: formData.address,
+            addressNumber: formData.number,
+            complement: formData.complement,
+            province: formData.neighborhood,
+            observations: ":", // get ticket from URL
+          },
+        },
+      });
+
+      console.log("CUSTOMER: ", createCustomerData?.createCustomer.customer);
+
+      const customerId = createCustomerData?.createCustomer.customer.id;
+
+      if (!customerId) {
+        toast.error("Erro ao cadastrar cliente");
+
+        return;
+      }
+
+      if (formData.paymentMethod === "credit_card") {
+        const { data: createCreditCardChargeData } =
+          await createCreditCardCharge({
+            variables: {
+              input: {
+                amount: productInfoData.getProductInfo.productInfo.value,
+                creditCardHolderInfo: {
+                  name: customerFullName,
+                  email: formData.email,
+                  cpfCnpj: formData.cpf.replace(/\D/g, ""),
+                  postalCode: formData.cep.replace(/\D/g, ""),
+                  addressNumber: formData.number,
+                  addressComplement: formData.complement,
+                  phone: "",
+                  mobilePhone: formData.phone.replace(/\D/g, ""),
+                },
+                creditCard: {
+                  holderName: formData.creditCardHolderName!,
+                  number: formData.creditCardNumber!.replace(/\s/g, "")!,
+                  expiryMonth: formData.creditCardExpiryDate!.split("/").at(0)!,
+                  expiryYear:
+                    "20" + formData.creditCardExpiryDate!.split("/").at(1)!,
+                  ccv: formData.creditCardCVC!,
+                },
+                customerId,
+                installmentCount: formData.creditCardInstallments,
+              },
+            },
+          });
+
+        console.log(
+          "CREDIT CARD CHARGE: ",
+          createCreditCardChargeData?.createCreditCardCharge.charge
+        );
+      } else if (formData.paymentMethod === "pix") {
+        const { data: createPixChargeData } = await createPixCharge({
+          variables: {
+            input: {
+              amount: productInfoData.getProductInfo.productInfo.value,
+              customerId,
+            },
+          },
+        });
+
+        console.log(
+          "PIX CHARGE: ",
+          createPixChargeData?.createPixCharge.charge
+        );
+      } else {
+        // boleto
+        const { data: createBoletoChargeData } = await createBoletoCharge({
+          variables: {
+            input: {
+              amount: productInfoData.getProductInfo.productInfo.value,
+              customerId,
+            },
+          },
+        });
+
+        console.log(
+          "PIX CHARGE: ",
+          createBoletoChargeData?.createBoletoCharge.charge
+        );
+      }
+
+      toast("🦄 Acesso concedido!");
+    } catch (error: any) {
       console.error(error);
+      toast.error(error.message);
     }
   }
 
@@ -168,22 +274,30 @@ export default function CheckoutPage() {
                   <h2>Endereço</h2>
                 </aside>
                 <fieldset>
-                  <div className="py-6 w-full grid gap-4 md:grid-cols-2">
-                    <Input
-                      id="address"
-                      name="address"
-                      label="Endereço"
-                      placeholder="Avanida Paulista"
-                    />
-                    <Input
-                      id="neighborhood"
-                      name="neighborhood"
-                      label="Bairro"
-                      placeholder="Bela Vista"
-                    />
-                  </div>
-                  <div className="pb-7 w-full grid gap-4 md:grid-cols-2">
-                    <div className="grid grid-flow-col gap-4 grid-cols-2 md:grid-cols-2">
+                  <div className="py-7 w-full grid gap-4">
+                    <div className="grid grid-flow-col gap-4 grid-cols-3">
+                      <Input
+                        id="address"
+                        name="address"
+                        label="Endereço"
+                        placeholder="Avanida Paulista"
+                        rootClassName="col-span-2"
+                      />
+                      <Input
+                        id="number"
+                        name="number"
+                        label="Número"
+                        rootClassName="col-span-1"
+                      />
+                    </div>
+                    <div className="w-full grid grid-flow-col gap-4 grid-cols-3">
+                      <Input
+                        id="neighborhood"
+                        name="neighborhood"
+                        label="Bairro"
+                        placeholder="Bela Vista"
+                        rootClassName="col-span-2"
+                      />
                       <Input
                         id="cep"
                         name="cep"
@@ -191,20 +305,16 @@ export default function CheckoutPage() {
                         placeholder="12345-012"
                         type="tel"
                         mask="99999-999"
-                        rootClassName="grid-span-1"
-                      />
-                      <Input
-                        id="number"
-                        name="number"
-                        label="Número"
-                        rootClassName="grid-span-1"
+                        rootClassName="col-span-1"
                       />
                     </div>
-                    <Input
-                      id="complement"
-                      name="complement"
-                      label="Complemento"
-                    />
+                    <div className="w-full grid grid-flow-col gap-4">
+                      <Input
+                        id="complement"
+                        name="complement"
+                        label="Complemento"
+                      />
+                    </div>
                   </div>
                 </fieldset>
               </div>
@@ -271,9 +381,12 @@ export default function CheckoutPage() {
                             setValue("creditCardInstallments", option)
                           }
                           label="Parcelas"
-                          amount={data.getProductInfo.productInfo.value}
+                          amount={
+                            productInfoData.getProductInfo.productInfo.value
+                          }
                           installments={
-                            data.getProductInfo.productInfo.maxInstallmentCount
+                            productInfoData.getProductInfo.productInfo
+                              .maxInstallmentCount
                           }
                         />
                       </div>
@@ -295,7 +408,7 @@ export default function CheckoutPage() {
                   <Button loading={isSubmitting}>
                     Pagar —{" "}
                     {formatCurrencyBrazilianReal(
-                      data.getProductInfo.productInfo.value
+                      productInfoData.getProductInfo.productInfo.value
                     )}
                   </Button>
                 </fieldset>
