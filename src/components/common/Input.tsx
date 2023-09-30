@@ -8,7 +8,7 @@ import InputMask, { Props } from "react-input-mask";
 import { tv, VariantProps } from "tailwind-variants";
 
 const inputClassName = tv({
-  base: "rounded-md w-full h-full focus:outline-none focus:ring-0 pr-4 h-14",
+  base: "w-full h-full focus:outline-none focus:ring-0 pr-4 h-14",
   variants: {
     leftIcon: {
       false: "pl-4",
@@ -67,7 +67,7 @@ export function Input({
           {label}
         </label>
       ) : null}
-      <div className="border border-zinc-300 dark:border-zinc-700 rounded-lg flex flex-row items-center">
+      <div className="border border-zinc-300 dark:border-zinc-700 flex flex-row items-center">
         {StartIcon ? (
           <label
             className="h-full w-full max-w-[2.75rem] grid place-items-center"
