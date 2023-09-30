@@ -255,7 +255,7 @@ export default function CheckoutPage() {
                       id="phone"
                       name="phone"
                       label="Telefone"
-                      placeholder="(11) 9987-6543"
+                      placeholder="(11) 99876-5432"
                       mask="(99) 99999-9999"
                       type="tel"
                     />
