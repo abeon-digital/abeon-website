@@ -15,12 +15,8 @@ body {
     font-family: var(--font-inter);
   }
 
-  .font-bebas-neue {
-    font-family: var(--font-bebas-neue);
-  }
-
-  .font-figtree {
-    font-family: var(--font-figtree);
+  .font-ibm-plex-sans {
+    font-family: var(--font-ibm-plex-sans);
   }
 }
 

@@ -224,14 +224,16 @@ export default function CheckoutPage() {
   return (
     <main className="flex min-h-screen items-center flex-col bg-white dark:bg-zinc-950 w-full">
       <header className="flex items-center justify-center w-full bg-zinc-100 dark:bg-black py-12">
-        <h1 className="text-2xl uppercase font-semibold">Pagamento</h1>
+        <h1 className="text-2xl uppercase font-semibold font-ibm-plex-sans">
+          Pagamento
+        </h1>
       </header>
       <div className="max-w-5xl w-full p-4 md:p-12 lg:p-24">
         <form onSubmit={handleSubmit(handleFormSubmit)}>
           <FormProvider {...subscribe}>
             <div className="flex flex-col gap-10">
               <div className="form__section">
-                <aside>
+                <aside className="font-ibm-plex-sans">
                   <small>01</small>
                   <h2>Dados pessoais</h2>
                 </aside>
@@ -269,7 +271,7 @@ export default function CheckoutPage() {
                 </fieldset>
               </div>
               <div className="form__section">
-                <aside>
+                <aside className="font-ibm-plex-sans">
                   <small>02</small>
                   <h2>Endereço</h2>
                 </aside>
@@ -319,7 +321,7 @@ export default function CheckoutPage() {
                 </fieldset>
               </div>
               <div className="form__section">
-                <aside>
+                <aside className="font-ibm-plex-sans">
                   <small>03</small>
                   <h2>Meio de pagamento</h2>
                 </aside>
@@ -403,7 +405,7 @@ export default function CheckoutPage() {
                 </fieldset>
               </div>
               <div className="form__section pb-10">
-                <aside></aside>
+                <aside className="font-ibm-plex-sans"></aside>
                 <fieldset>
                   <Button loading={isSubmitting}>
                     Pagar —{" "}

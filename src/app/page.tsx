@@ -1,30 +1,21 @@
 "use client";
 
-import { SearchCustomersDocument } from "@/gql/graphql";
-import { useQuery } from "@apollo/experimental-nextjs-app-support/ssr";
+import { Header } from "@/components/Nav";
 
 export default function Home() {
-  const { refetch: searchCustomers } = useQuery(SearchCustomersDocument, {
-    skip: true,
-  });
-
-  async function handleSearchCustomers() {
-    const { data, errors } = await searchCustomers({
-      input: {
-        page: 1,
-        query: "",
-      },
-    });
-
-    console.log({ data, errors });
-  }
-
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm lg:flex">
-        Home!
-        <button onClick={handleSearchCustomers}>Buscar</button>
-      </div>
-    </main>
+    <>
+      <Header />
+      <main className="flex flex-col items-center">
+        <div className="max-w-5xl min-h-[calc(100vh-80px)] w-full flex items-center justify-center text-sm">
+          <div className="text-center flex flex-col gap-2">
+            <h1 className="font-bold font-ibm-plex-sans text-xl md:text-2xl">
+              ABEON curso de reciclagem de CNH
+            </h1>
+            <h2 className="text-lg">Em breve</h2>
+          </div>
+        </div>
+      </main>
+    </>
   );
 }
