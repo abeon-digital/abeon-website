@@ -19,6 +19,7 @@ import { useMutation } from "@apollo/client";
 import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
 import { LockClosedIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -90,6 +91,8 @@ const checkoutFormValidation = z
 type FormData = z.infer<typeof checkoutFormValidation>;
 
 export default function CheckoutPage() {
+  const params = useSearchParams();
+
   const [isClient, setIsClient] = useState(false);
   const { data: productInfoData } = useSuspenseQuery(GetProductInfoDocument);
   const [createCustomer] = useMutation(CreateCustomerDocument);
@@ -113,6 +116,7 @@ export default function CheckoutPage() {
   async function handleFormSubmit(formData: FormData) {
     try {
       const customerFullName = `${formData.name} ${formData.surname}`;
+      const ticket = params.get("ticket");
 
       const { data: createCustomerData } = await createCustomer({
         variables: {
@@ -126,7 +130,7 @@ export default function CheckoutPage() {
             addressNumber: formData.number,
             complement: formData.complement,
             province: formData.neighborhood,
-            observations: ":", // get ticket from URL
+            observations: [ticket || "", ""].join(":"),
           },
         },
       });
@@ -250,6 +254,7 @@ export default function CheckoutPage() {
                       placeholder="123.456.789-01"
                       mask="999.999.999-99"
                       type="tel"
+                      defaultValue={params.get("cpf") || ""}
                     />
                     <Input
                       id="phone"
