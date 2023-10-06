@@ -1,0 +1,10 @@
+query GetPixQrCode($input: GetPixQrCodeInput!) {
+  getPixQrCode(input: $input) {
+    pix {
+      success
+      encodedImage
+      payload
+      expirationDate
+    }
+  }
+}

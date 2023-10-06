@@ -19,7 +19,7 @@ import { useMutation } from "@apollo/client";
 import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
 import { LockClosedIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -92,6 +92,7 @@ type FormData = z.infer<typeof checkoutFormValidation>;
 
 export default function CheckoutPage() {
   const params = useSearchParams();
+  const router = useRouter();
 
   const [isClient, setIsClient] = useState(false);
   const { data: productInfoData } = useSuspenseQuery(GetProductInfoDocument);
@@ -135,8 +136,6 @@ export default function CheckoutPage() {
         },
       });
 
-      console.log("CUSTOMER: ", createCustomerData?.createCustomer.customer);
-
       const customerId = createCustomerData?.createCustomer.customer.id;
 
       if (!customerId) {
@@ -179,6 +178,8 @@ export default function CheckoutPage() {
           "CREDIT CARD CHARGE: ",
           createCreditCardChargeData?.createCreditCardCharge.charge
         );
+
+        toast("Pagamento realizado com sucesso!");
       } else if (formData.paymentMethod === "pix") {
         const { data: createPixChargeData } = await createPixCharge({
           variables: {
@@ -189,10 +190,13 @@ export default function CheckoutPage() {
           },
         });
 
-        console.log(
-          "PIX CHARGE: ",
-          createPixChargeData?.createPixCharge.charge
-        );
+        const paymentId = createPixChargeData?.createPixCharge.charge.id;
+
+        if (paymentId) {
+          toast("Pedido gerado! Realize o pagamento");
+
+          router.push("/checkout/order/p/" + paymentId);
+        }
       } else {
         // boleto
         const { data: createBoletoChargeData } = await createBoletoCharge({
@@ -208,9 +212,9 @@ export default function CheckoutPage() {
           "PIX CHARGE: ",
           createBoletoChargeData?.createBoletoCharge.charge
         );
-      }
 
-      toast("🦄 Acesso concedido!");
+        toast("Pedido gerado! Realize o pagamento");
+      }
     } catch (error: any) {
       console.error(error);
       toast.error(error.message);

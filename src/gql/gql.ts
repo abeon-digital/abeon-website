@@ -20,6 +20,7 @@ const documents = {
     "mutation CreateCustomer($input: CreateCustomerInput!) {\n  createCustomer(input: $input) {\n    customer {\n      id\n    }\n  }\n}": types.CreateCustomerDocument,
     "mutation CreatePixCharge($input: CreatePixChargeInput!) {\n  createPixCharge(input: $input) {\n    charge {\n      id\n      dueDate\n      status\n      invoiceUrl\n    }\n  }\n}": types.CreatePixChargeDocument,
     "mutation Refresh {\n  refresh {\n    token\n  }\n}": types.RefreshDocument,
+    "query GetPixQrCode($input: GetPixQrCodeInput!) {\n  getPixQrCode(input: $input) {\n    pix {\n      success\n      encodedImage\n      payload\n      expirationDate\n    }\n  }\n}": types.GetPixQrCodeDocument,
     "query GetProductInfo {\n  getProductInfo {\n    productInfo {\n      name\n      value\n      maxInstallmentCount\n      promoLastPrice\n      promoDiscount\n      promoTitle\n      promoExpiration\n    }\n  }\n}": types.GetProductInfoDocument,
     "query SearchCustomers($input: SearchCustomersInput!) {\n  searchCustomers(input: $input) {\n    customers {\n      id\n      name\n      email\n      cpf\n      ticket\n      createdAt\n      completedAt\n      certificationId\n      renach\n    }\n    customersTotal\n    customersCount\n  }\n}": types.SearchCustomersDocument,
 };
@@ -66,6 +67,10 @@ export function graphql(source: "mutation CreatePixCharge($input: CreatePixCharg
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "mutation Refresh {\n  refresh {\n    token\n  }\n}"): (typeof documents)["mutation Refresh {\n  refresh {\n    token\n  }\n}"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "query GetPixQrCode($input: GetPixQrCodeInput!) {\n  getPixQrCode(input: $input) {\n    pix {\n      success\n      encodedImage\n      payload\n      expirationDate\n    }\n  }\n}"): (typeof documents)["query GetPixQrCode($input: GetPixQrCodeInput!) {\n  getPixQrCode(input: $input) {\n    pix {\n      success\n      encodedImage\n      payload\n      expirationDate\n    }\n  }\n}"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
