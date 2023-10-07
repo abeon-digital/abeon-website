@@ -17,7 +17,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt">
-      <body className={`${inter.className} ${ibmPlexSans.variable}`}>
+      <body
+        className={`${inter.className} ${ibmPlexSans.variable} overflow-x-hidden`}
+      >
         <ApolloWrapper>{children}</ApolloWrapper>
         <ToastContainer
           position="top-right"
