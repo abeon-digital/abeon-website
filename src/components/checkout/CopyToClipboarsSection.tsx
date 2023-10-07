@@ -22,7 +22,6 @@ export function CopyToClipboardSection({
   return (
     <>
       <Button
-        leftIcon
         className="md:w-fit flex items-center justify-center gap-2"
         onClick={handleCopyToClipBoard}
         disabled={disabled}

@@ -1,0 +1,14 @@
+query GetUniqueCharge($input: GetUniqueChargeInput!) {
+  getUniqueCharge(input: $input) {
+    charge {
+      id
+      value
+      description
+      status
+      billingType
+      invoiceUrl
+      bankSlipUrl
+      dueDate
+    }
+  }
+}
