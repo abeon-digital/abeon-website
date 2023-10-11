@@ -174,12 +174,13 @@ export default function CheckoutPage() {
             },
           });
 
-        console.log(
-          "CREDIT CARD CHARGE: ",
-          createCreditCardChargeData?.createCreditCardCharge.charge
-        );
-
-        toast("Pagamento realizado com sucesso!");
+        if (
+          createCreditCardChargeData?.createCreditCardCharge.charge.status ===
+          "CONFIRMED"
+        ) {
+          toast("Pagamento realizado com sucesso!");
+          router.push("/checkout/order/success");
+        }
       } else if (formData.paymentMethod === "pix") {
         const { data: createPixChargeData } = await createPixCharge({
           variables: {
