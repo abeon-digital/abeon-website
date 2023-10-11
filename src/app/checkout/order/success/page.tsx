@@ -38,12 +38,11 @@ export default function OrderSuccessPage() {
           Pagamento concluído!
         </h1>
       </header>
-      <section className="max-w-5xl w-full p-4 md:p-12 lg:p-24">
-        <div className="flex flex-col gap-4 items-center justify-center">
-          <h2 className="text-2xl font-semibold font-ibm-plex-sans max-w-xs text-center mb-6">
-            Obrigado!
-          </h2>
-        </div>
+      <section className="max-w-5xl w-full min-h-[calc(100vh-208px)] flex flex-col gap-4 items-center justify-center p-4 md:p-12 lg:p-24">
+        <p className="text-2xl font-semibold font-ibm-plex-sans max-w-md text-center mb-6">
+          Você recebeu as instruções no seu e-mail! Por favor, verifique sua
+          caixa de entrada ou spam para acessar o ambiente do curso!
+        </p>
       </section>
     </main>
   );
