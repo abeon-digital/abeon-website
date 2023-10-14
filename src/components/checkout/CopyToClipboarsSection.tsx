@@ -3,16 +3,23 @@
 import { Button } from "@/components/common/Button";
 import { InformationCircleIcon } from "@heroicons/react/20/solid";
 import { ClipboardIcon } from "@heroicons/react/24/outline";
+import { ComponentProps } from "react";
 import { toast } from "react-toastify";
 
 type CopyToClipboardSectionProps = {
   disabled?: boolean;
   code: string;
+  label: string;
+  helperText?: string;
+  className?: ComponentProps<"button">["className"];
 };
 
 export function CopyToClipboardSection({
   disabled,
   code,
+  label,
+  helperText,
+  className = "",
 }: CopyToClipboardSectionProps) {
   function handleCopyToClipBoard() {
     navigator.clipboard.writeText(code);
@@ -22,17 +29,19 @@ export function CopyToClipboardSection({
   return (
     <>
       <Button
-        className="md:w-fit flex items-center justify-center gap-2"
+        className={`md:w-fit flex items-center justify-center gap-2 ${className}`}
         onClick={handleCopyToClipBoard}
         disabled={disabled}
       >
         <ClipboardIcon className="w-[1.10rem]" />
-        <span>Pix copia e cola</span>
+        <span>{label}</span>
       </Button>
-      <small className="text-zinc-500 flex items-center justify-center gap-1 mt-4">
-        <InformationCircleIcon className="w-4" />
-        <i>Copie o código do pix e cole no aplicativo do seu banco</i>
-      </small>
+      {helperText ? (
+        <small className="text-zinc-500 flex items-center justify-center gap-1 mt-4">
+          <InformationCircleIcon className="w-4" />
+          <i>{helperText}</i>
+        </small>
+      ) : null}
     </>
   );
 }

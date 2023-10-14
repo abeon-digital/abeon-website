@@ -209,12 +209,13 @@ export default function CheckoutPage() {
           },
         });
 
-        console.log(
-          "PIX CHARGE: ",
-          createBoletoChargeData?.createBoletoCharge.charge
-        );
+        const paymentId = createBoletoChargeData?.createBoletoCharge.charge.id;
 
-        toast("Pedido gerado! Realize o pagamento");
+        if (paymentId) {
+          toast("Pedido gerado! Realize o pagamento");
+
+          router.push("/checkout/order/b/" + paymentId);
+        }
       }
     } catch (error: any) {
       console.error(error);

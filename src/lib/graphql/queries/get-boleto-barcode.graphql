@@ -1,0 +1,9 @@
+query GetBoletoBarcode($input: GetBoletoBarcodeInput!) {
+  getBoletoBarcode(input: $input) {
+    boleto {
+      identificationField
+      nossoNumero
+      barCode
+    }
+  }
+}

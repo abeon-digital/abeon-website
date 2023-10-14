@@ -30,7 +30,12 @@ export function PaymentExpirationSection({
           </div>
         )}
       </div>
-      <CopyToClipboardSection code={code} disabled={isExpired} />
+      <CopyToClipboardSection
+        label="Pix copia e cola"
+        helperText="Copie o código do pix e cole no aplicativo do seu banco"
+        code={code}
+        disabled={isExpired}
+      />
     </div>
   );
 }

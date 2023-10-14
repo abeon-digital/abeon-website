@@ -1,3 +1,6 @@
+import dayjs from "dayjs";
+import "dayjs/locale/pt-br";
+
 export function formatDate(date: Date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -7,5 +10,12 @@ export function formatDate(date: Date) {
 
   const formattedDate = `${year}-${month}-${day}T${hour}:${minute}`;
 
+  return formattedDate;
+}
+
+export function formateBoletoExpirationDate(dateString: string) {
+  dayjs.locale("pt-br");
+  const parsedDate = dayjs(dateString);
+  const formattedDate = parsedDate.format("DD [de] MMMM");
   return formattedDate;
 }
