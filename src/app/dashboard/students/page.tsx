@@ -4,11 +4,14 @@ import { SearchInput } from "@/components/common/SearchInput";
 import { NavigationButton } from "@/components/common/table/NavigationButton";
 import { TableHead } from "@/components/common/table/TableHead";
 import { StudentsTableRow } from "@/components/pages/students/StudentsTableRow";
-import { SearchCustomersDocument } from "@/gql/graphql";
+import {
+  SearchCustomersDocument,
+  SearchCustomersResponse,
+} from "@/gql/graphql";
 import useIsAuth from "@/utils/useIsAuth";
 import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import z from "zod";
 
@@ -27,7 +30,10 @@ export default function StudentsPage() {
 
   const [isClient, setIsClient] = useState(false);
   const [page, setPage] = useState(1);
-  const { refetch: searchCustomers, data } = useSuspenseQuery(
+  const [tableData, setTableData] = useState<
+    SearchCustomersResponse | null | undefined
+  >(null);
+  const { refetch: searchCustomers } = useSuspenseQuery(
     SearchCustomersDocument,
     {
       variables: {
@@ -36,7 +42,7 @@ export default function StudentsPage() {
           query: "",
         },
       },
-      skip: !isClient,
+      skip: true,
     }
   );
   const subscribe = useForm<FormData>({
@@ -45,32 +51,62 @@ export default function StudentsPage() {
 
   const { handleSubmit, watch } = subscribe;
   const formData = watch();
+  const pages = Math.ceil((tableData?.customersCount || 0) / ITEMS_PER_PAGE);
 
-  async function handleSearchCustomers(data: FormData) {
-    try {
-      await searchCustomers({
-        input: {
-          page,
-          query: data.search ?? "",
-        },
-      });
-    } catch (error) {
-      console.error(error);
+  const handleSearchCustomers = useCallback(
+    async (data: FormData, customPage?: number) => {
+      try {
+        const { data: responseData } = await searchCustomers({
+          input: {
+            page: customPage ?? page,
+            query: data.search ?? "",
+          },
+        });
+
+        if (customPage) {
+          setPage(customPage);
+        }
+
+        setTableData(responseData?.searchCustomers);
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    [page, searchCustomers]
+  );
+
+  function handleNavigate(direction: string) {
+    switch (direction) {
+      case "navigate_start": {
+        setPage(1);
+        break;
+      }
+      case "navigate_previous": {
+        setPage((currentPage) => currentPage - 1);
+        break;
+      }
+      case "navigate_next": {
+        setPage((currentPage) => currentPage + 1);
+        break;
+      }
+      case "navigate_end": {
+        setPage(pages);
+        break;
+      }
     }
   }
 
-  function handleNavigate(page: number) {
-    setPage(page);
+  useEffect(() => {
     handleSearchCustomers(formData);
-  }
-
-  const pages = Math.ceil(
-    (data?.searchCustomers?.customersTotal || 0) / ITEMS_PER_PAGE
-  );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
 
   useEffect(() => {
+    if (!isClient) {
+      handleSearchCustomers(formData);
+    }
     setIsClient(true);
-  }, []);
+  }, [handleSearchCustomers, formData, isClient]);
 
   if (!isClient) {
     return null;
@@ -83,7 +119,9 @@ export default function StudentsPage() {
           <h1 className="text-2xl font-bold">Alunos</h1>
         </header>
         <nav className="mb-10 flex flex-row justify-between">
-          <form onSubmit={handleSubmit(handleSearchCustomers)}>
+          <form
+            onSubmit={handleSubmit((data) => handleSearchCustomers(data, 1))}
+          >
             <FormProvider {...subscribe}>
               <SearchInput type="text" name="search" id="search" />
             </FormProvider>
@@ -91,13 +129,11 @@ export default function StudentsPage() {
           <aside className="flex items-center justify-center">
             <span>
               <b>
-                {data?.searchCustomers.customersCount !== 0
-                  ? data?.searchCustomers.customersCount
+                {tableData?.customersCount !== 0
+                  ? tableData?.customersCount
                   : "nenhum"}
               </b>{" "}
-              {data?.searchCustomers?.customersCount || 0 > 1
-                ? "resultados"
-                : "resultado"}
+              {tableData?.customersCount || 0 > 1 ? "resultados" : "resultado"}
             </span>
           </aside>
         </nav>
@@ -117,12 +153,12 @@ export default function StudentsPage() {
             </tr>
           </thead>
           <tbody>
-            {data?.searchCustomers.customers.map((customer, index) => (
+            {tableData?.customers.map((customer, index) => (
               <StudentsTableRow
                 key={customer.id}
                 customer={customer}
                 onCertificateSuccess={searchCustomers}
-                rounded={index + 1 === data.searchCustomers.customers.length}
+                rounded={index + 1 === tableData?.customers.length}
               />
             ))}
           </tbody>
@@ -137,22 +173,22 @@ export default function StudentsPage() {
             <NavigationButton
               disabled={page === 1}
               direction="navigate_start"
-              onClick={() => handleNavigate(1)}
+              onClick={() => handleNavigate("navigate_start")}
             />
             <NavigationButton
               disabled={page === 1}
               direction="navigate_previous"
-              onClick={() => handleNavigate(page - 1)}
+              onClick={() => handleNavigate("navigate_previous")}
             />
             <NavigationButton
               direction="navigate_next"
               disabled={page === pages}
-              onClick={() => handleNavigate(page + 1)}
+              onClick={() => handleNavigate("navigate_next")}
             />
             <NavigationButton
               direction="navigate_end"
               disabled={page === pages}
-              onClick={() => handleNavigate(pages)}
+              onClick={() => handleNavigate("navigate_end")}
             />
           </nav>
         </footer>
