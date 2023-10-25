@@ -14,7 +14,7 @@ export function Radio({ id, checked, className, ...props }: RadioProps) {
     <label htmlFor={id} className="relative" {...props}>
       <div className={radioClassName({ className })}></div>
       {checked ? (
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black dark:bg-white rounded-full w-[62%] h-[62%]" />
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black  rounded-full w-[62%] h-[62%]" />
       ) : null}
     </label>
   );

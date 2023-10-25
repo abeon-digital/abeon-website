@@ -232,8 +232,8 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center flex-col bg-white dark:bg-zinc-950 w-full">
-      <header className="flex items-center justify-center w-full bg-zinc-100 dark:bg-black py-12">
+    <main className="flex min-h-screen items-center flex-col bg-white  w-full">
+      <header className="flex items-center justify-center w-full bg-zinc-100  py-12">
         <h1 className="text-2xl uppercase font-semibold font-ibm-plex-sans">
           Pagamento
         </h1>
@@ -408,7 +408,7 @@ export default function CheckoutPage() {
                   <div>
                     <span className="font-normal flex gap-1 items-center">
                       <LockClosedIcon className="h-4 w-4" />
-                      <small className="text-base text-zinc-600 dark:text-zinc-500">
+                      <small className="text-base text-zinc-600 ">
                         Protegido com criptografia SSL
                       </small>
                     </span>

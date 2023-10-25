@@ -113,7 +113,7 @@ export default function StudentsPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center flex-col p-24 bg-white dark:bg-zinc-950 w-full">
+    <main className="flex min-h-screen items-center flex-col p-24 bg-white  w-full">
       <div className="max-w-7xl w-full">
         <header className="mb-5">
           <h1 className="text-2xl font-bold">Alunos</h1>

@@ -5,7 +5,7 @@
 @import url("./form.css");
 
 body {
-  @apply bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50;
+  @apply bg-white text-zinc-950;
 
   font-family: var(--font-inter);
 }

@@ -50,8 +50,8 @@ export default async function BoletoOrderPage({
   const formattedExpiration = formateBoletoExpirationDate(charge.dueDate);
 
   return (
-    <main className="flex min-h-screen items-center flex-col bg-white dark:bg-zinc-950 w-full">
-      <header className="flex items-center justify-center w-full bg-zinc-100 dark:bg-black py-12">
+    <main className="flex min-h-screen items-center flex-col bg-white  w-full">
+      <header className="flex items-center justify-center w-full bg-zinc-100  py-12">
         <h1 className="text-2xl uppercase font-semibold font-ibm-plex-sans">
           Pedido
         </h1>

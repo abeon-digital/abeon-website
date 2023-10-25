@@ -8,8 +8,8 @@ const buttonClassName = tv({
       true: "opacity-50 cursor-not-allowed",
     },
     color: {
-      inverted: "bg-white text-black dark:bg-black dark:text-white",
-      default: "bg-black text-white dark:bg-white dark:text-black ",
+      inverted: "bg-white text-black  ",
+      default: "bg-black text-white   ",
     },
     leftIcon: {
       false: "pl-4",

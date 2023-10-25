@@ -6,7 +6,7 @@ import { useFormContext } from "react-hook-form";
 import { tv, VariantProps } from "tailwind-variants";
 
 const inputClassName = tv({
-  base: "bg-inherit rounded-md w-full h-full focus:outline-none focus:ring-0 text-zinc-900 dark:text-zinc-50 px-4 rounded-full",
+  base: "bg-inherit rounded-md w-full h-full focus:outline-none focus:ring-0 text-zinc-900  px-4 rounded-full",
 });
 
 type SearchInputProps = ComponentProps<"input"> &
@@ -29,7 +29,7 @@ export function SearchInput({
 
   return (
     <>
-      <div className="relative border text-base border-zinc-200 dark:border-zinc-900 rounded-full flex flex-row items-center justify-center h-12 w-[20rem]">
+      <div className="relative border text-base border-zinc-200  rounded-full flex flex-row items-center justify-center h-12 w-[20rem]">
         <input
           id={id}
           {...register(name)}
@@ -38,9 +38,9 @@ export function SearchInput({
         />
         <button
           type="submit"
-          className="absolute right-0 h-12 w-16 grid place-items-center bg-zinc-200 dark:bg-zinc-900 rounded-r-full"
+          className="absolute right-0 h-12 w-16 grid place-items-center bg-zinc-200  rounded-r-full"
         >
-          <MagnifyingGlassIcon className="h-5 w-5 text-zinc-900 dark:text-zinc-200" />
+          <MagnifyingGlassIcon className="h-5 w-5 text-zinc-900 " />
         </button>
       </div>
       <ErrorMessage

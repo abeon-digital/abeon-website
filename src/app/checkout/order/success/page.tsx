@@ -23,7 +23,7 @@ export default function OrderSuccessPage() {
   );
 
   return (
-    <main className="flex min-h-[calc(100vh-84px)] items-center flex-col bg-white dark:bg-zinc-950 w-full overflow-x-hidden">
+    <main className="flex min-h-[calc(100vh-84px)] items-center flex-col bg-white  w-full overflow-x-hidden">
       {run ? (
         <ReactConfetti
           recycle={false}
@@ -33,7 +33,7 @@ export default function OrderSuccessPage() {
           height={height}
         />
       ) : null}
-      <header className="flex items-center justify-center w-full bg-zinc-100 dark:bg-black py-12">
+      <header className="flex items-center justify-center w-full bg-zinc-100  py-12">
         <h1 className="text-2xl uppercase font-semibold font-ibm-plex-sans">
           Pagamento concluído!
         </h1>

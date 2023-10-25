@@ -29,11 +29,11 @@ export default function Login() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24 bg-white dark:bg-zinc-950">
+    <main className="flex min-h-screen flex-col items-center justify-center p-24 bg-white ">
       <div className="max-w-5xl w-full items-center justify-center flex flex-col">
         <header className="mb-10 text-center">
           <h1 className="text-2xl font-bold">Entrar</h1>
-          <h2 className="text-zinc-600 dark:text-zinc-400">
+          <h2 className="text-zinc-600 ">
             Informe a senha para acessar o painel
           </h2>
         </header>

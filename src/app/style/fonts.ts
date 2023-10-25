@@ -10,5 +10,5 @@ export const ibmPlexSans = IBM_Plex_Sans({
 
 export const odudoMonoFont = localFont({
   src: "./fonts/odudo-mono-regular.woff",
-  variable: "--font-inter",
+  variable: "--font-odudo-mono",
 });

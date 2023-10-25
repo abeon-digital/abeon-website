@@ -32,7 +32,7 @@ export function NavigationButton({
 
   return (
     <button
-      className="p-2 hover:bg-zinc-200 dark:hover:bg-zinc-900 disabled:hover:bg-transparent border border-zinc-200 dark:border-zinc-900 rounded-lg text-zinc-900 dark:text-zinc-50 disabled:text-zinc-400 dark:disabled:text-zinc-500"
+      className="p-2 hover:bg-zinc-200  disabled:hover:bg-transparent border border-zinc-200  rounded-lg text-zinc-900  disabled:text-zinc-400 "
       {...props}
     >
       <Icon className="min-w-[1.10rem]" />

@@ -31,7 +31,7 @@ export function StudentsActionMenu({
       <Popover className="relative">
         {({ close }) => (
           <>
-            <Popover.Button className="hover:bg-zinc-200 dark:hover:bg-zinc-900 transition-all cursor-pointer rounded-full focus:ring-zinc-200 dark:focus:ring-zinc-900">
+            <Popover.Button className="hover:bg-zinc-200  transition-all cursor-pointer rounded-full focus:ring-zinc-200 ">
               <EllipsisVerticalIcon className="h-6 w-6 m-1" />
             </Popover.Button>
             <Transition
@@ -44,7 +44,7 @@ export function StudentsActionMenu({
               leaveTo="opacity-0 translate-y-1"
             >
               <Popover.Panel className="absolute -left-1/2 z-10 w-screen max-w-[10rem] -translate-x-1/2 transform px-4 sm:px-0">
-                <div className="overflow-hidden rounded-lg shadow-lg dark:ring-zinc-900 border border-zinc-200 dark:border-zinc-900 bg-white dark:bg-zinc-950 ring-opacity-5">
+                <div className="overflow-hidden rounded-lg shadow-lg  border border-zinc-200  bg-white  ring-opacity-5">
                   <ul className="">
                     {MENU_ITEMS.map((item) => (
                       <li key={item.name}>

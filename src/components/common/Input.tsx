@@ -14,7 +14,7 @@ const inputClassName = tv({
       false: "pl-4",
     },
     color: {
-      inverted: "bg-white text-black dark:bg-black dark:text-white",
+      inverted: "bg-white text-black  ",
       default: "bg-inherit",
     },
   },
@@ -63,11 +63,11 @@ export function Input({
   return (
     <div className={containerClassName({ className: rootClassName })}>
       {label ? (
-        <label className="text-zinc-700 dark:text-zinc-300 mb-2" htmlFor={id}>
+        <label className="text-zinc-700  mb-2" htmlFor={id}>
           {label}
         </label>
       ) : null}
-      <div className="border border-zinc-300 dark:border-zinc-700 flex flex-row items-center">
+      <div className="border border-zinc-300  flex flex-row items-center">
         {StartIcon ? (
           <label
             className="h-full w-full max-w-[2.75rem] grid place-items-center"

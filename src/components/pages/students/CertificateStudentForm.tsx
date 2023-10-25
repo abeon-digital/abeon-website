@@ -124,13 +124,11 @@ export function CertificateStudentForm({
           className="p-3 w-full font-medium flex items-center rounded-lg transition duration-150 ease-in-out"
           onClick={openModal}
         >
-          <div className="flex h-6 w-6 items-center justify-center text-zinc-900 dark:text-zinc-200">
+          <div className="flex h-6 w-6 items-center justify-center text-zinc-900 ">
             <item.icon aria-hidden="true" />
           </div>
           <div className="ml-4">
-            <p className="text-sm font-medium text-zinc-900 dark:text-zinc-200">
-              {item.name}
-            </p>
+            <p className="text-sm font-medium text-zinc-900 ">{item.name}</p>
           </div>
         </button>
       </div>
@@ -160,7 +158,7 @@ export function CertificateStudentForm({
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="w-full max-w-xl transform border border-zinc-100 dark:border-zinc-900 overflow-hidden rounded-2xl bg-white dark:bg-zinc-950 p-6 text-left align-middle transition-all">
+                <Dialog.Panel className="w-full max-w-xl transform border border-zinc-100  overflow-hidden rounded-2xl bg-white  p-6 text-left align-middle transition-all">
                   <Dialog.Title
                     as="h3"
                     className="text-lg font-medium leading-6"

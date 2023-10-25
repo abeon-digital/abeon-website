@@ -41,14 +41,11 @@ export function SelectInstallments({
         <div className="relative">
           <div className="flex flex-col">
             {label ? (
-              <label
-                className="text-zinc-700 dark:text-zinc-300 mb-2"
-                htmlFor=""
-              >
+              <label className="text-zinc-700  mb-2" htmlFor="">
                 Parcelas
               </label>
             ) : null}
-            <Listbox.Button className="relative w-full focus:outline-none focus:ring-0 h-14 border border-zinc-300 dark:border-zinc-700 flex flex-row items-center px-4">
+            <Listbox.Button className="relative w-full focus:outline-none focus:ring-0 h-14 border border-zinc-300  flex flex-row items-center px-4">
               <div className="flex flex-1 max-w-[92%] md:max-w-[94%] flex-row justify-between items-center">
                 <div>
                   <span className="block truncate">
@@ -74,7 +71,7 @@ export function SelectInstallments({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto py-1 border bg-white border-zinc-300 dark:bg-zinc-950 dark:border-zinc-700 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+            <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto py-1 border bg-white border-zinc-300   text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
               {options.map((option, optionIndex) => (
                 <Listbox.Option
                   key={optionIndex}
@@ -95,7 +92,7 @@ export function SelectInstallments({
                         {isSelected ? (
                           <span className="absolute inset-y-0 left-0 flex items-center pl-3">
                             <CheckIcon
-                              className="h-5 w-5 text-black dark:text-white"
+                              className="h-5 w-5 text-black "
                               aria-hidden="true"
                             />
                           </span>

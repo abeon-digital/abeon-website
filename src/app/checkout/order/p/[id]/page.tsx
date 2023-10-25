@@ -28,8 +28,8 @@ export default async function PixOrderPage({
   });
 
   return (
-    <main className="flex min-h-screen items-center flex-col bg-white dark:bg-zinc-950 w-full">
-      <header className="flex items-center justify-center w-full bg-zinc-100 dark:bg-black py-12">
+    <main className="flex min-h-screen items-center flex-col bg-white  w-full">
+      <header className="flex items-center justify-center w-full bg-zinc-100  py-12">
         <h1 className="text-2xl uppercase font-semibold font-ibm-plex-sans">
           Pedido
         </h1>
@@ -39,7 +39,7 @@ export default async function PixOrderPage({
           <h2 className="text-2xl font-semibold font-ibm-plex-sans max-w-xs text-center mb-6">
             Escaneie o código QR para efetuar o pagamento
           </h2>
-          <picture className="border-2 border-zinc-100 dark:border-zinc-950">
+          <picture className="border-2 border-zinc-100 ">
             <Base64Image
               height={500}
               width={500}
