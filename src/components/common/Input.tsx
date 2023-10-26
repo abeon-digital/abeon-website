@@ -24,6 +24,10 @@ const inputClassName = tv({
   },
 });
 
+const inputWrapperClasName = tv({
+  base: "border border-zinc-300  flex flex-row items-center",
+});
+
 const containerClassName = tv({
   base: "flex flex-col",
 });
@@ -34,6 +38,7 @@ type InputProps = Omit<Props, "mask"> &
     name: string;
     label?: string;
     rootClassName?: ComponentProps<"input">["className"];
+    wrapperClassName?: ComponentProps<"input">["className"];
     mask?: string;
   };
 
@@ -43,6 +48,7 @@ export function Input({
   name,
   className,
   rootClassName,
+  wrapperClassName,
   color,
   label,
   style,
@@ -57,8 +63,10 @@ export function Input({
 
   const StartIcon = startIcon ?? null;
   const isDarkMode =
-    window?.matchMedia &&
-    window?.matchMedia("(prefers-color-scheme: dark)").matches;
+    typeof window === "undefined"
+      ? false
+      : window?.matchMedia &&
+        window?.matchMedia("(prefers-color-scheme: dark)").matches;
 
   return (
     <div className={containerClassName({ className: rootClassName })}>
@@ -67,7 +75,7 @@ export function Input({
           {label}
         </label>
       ) : null}
-      <div className="border border-zinc-300  flex flex-row items-center">
+      <div className={inputWrapperClasName({ className: wrapperClassName })}>
         {StartIcon ? (
           <label
             className="h-full w-full max-w-[2.75rem] grid place-items-center"

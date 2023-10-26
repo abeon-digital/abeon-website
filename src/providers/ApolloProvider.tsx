@@ -11,7 +11,7 @@ import {
 } from "@apollo/experimental-nextjs-app-support/ssr";
 
 // Array of route prefixes that do not require authentication
-const unauthenticatedRoutePrefixes = ["/checkout", "/auth"];
+const unauthenticatedRoutePrefixes = ["/checkout", "/auth", "/"];
 
 // Function to check if the current route does not require authentication
 function shouldSkipAuthCheck(route: string) {

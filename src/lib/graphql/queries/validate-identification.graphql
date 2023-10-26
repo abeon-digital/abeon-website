@@ -1,0 +1,10 @@
+query ValidateStudent($input: ValidateStudentInput!) {
+  validateStudent(input: $input) {
+    ticket
+    renach
+    error {
+      code
+      message
+    }
+  }
+}

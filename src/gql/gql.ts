@@ -25,6 +25,7 @@ const documents = {
     "query GetProductInfo {\n  getProductInfo {\n    productInfo {\n      name\n      value\n      maxInstallmentCount\n      promoLastPrice\n      promoDiscount\n      promoTitle\n      promoExpiration\n    }\n  }\n}": types.GetProductInfoDocument,
     "query GetUniqueCharge($input: GetUniqueChargeInput!) {\n  getUniqueCharge(input: $input) {\n    charge {\n      id\n      value\n      description\n      status\n      billingType\n      invoiceUrl\n      bankSlipUrl\n      dueDate\n    }\n  }\n}": types.GetUniqueChargeDocument,
     "query SearchCustomers($input: SearchCustomersInput!) {\n  searchCustomers(input: $input) {\n    customers {\n      id\n      name\n      email\n      cpf\n      ticket\n      createdAt\n      completedAt\n      certificationId\n      renach\n    }\n    customersTotal\n    customersCount\n  }\n}": types.SearchCustomersDocument,
+    "query ValidateStudent($input: ValidateStudentInput!) {\n  validateStudent(input: $input) {\n    ticket\n    renach\n    error {\n      code\n      message\n    }\n  }\n}": types.ValidateStudentDocument,
 };
 
 /**
@@ -89,6 +90,10 @@ export function graphql(source: "query GetUniqueCharge($input: GetUniqueChargeIn
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "query SearchCustomers($input: SearchCustomersInput!) {\n  searchCustomers(input: $input) {\n    customers {\n      id\n      name\n      email\n      cpf\n      ticket\n      createdAt\n      completedAt\n      certificationId\n      renach\n    }\n    customersTotal\n    customersCount\n  }\n}"): (typeof documents)["query SearchCustomers($input: SearchCustomersInput!) {\n  searchCustomers(input: $input) {\n    customers {\n      id\n      name\n      email\n      cpf\n      ticket\n      createdAt\n      completedAt\n      certificationId\n      renach\n    }\n    customersTotal\n    customersCount\n  }\n}"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "query ValidateStudent($input: ValidateStudentInput!) {\n  validateStudent(input: $input) {\n    ticket\n    renach\n    error {\n      code\n      message\n    }\n  }\n}"): (typeof documents)["query ValidateStudent($input: ValidateStudentInput!) {\n  validateStudent(input: $input) {\n    ticket\n    renach\n    error {\n      code\n      message\n    }\n  }\n}"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

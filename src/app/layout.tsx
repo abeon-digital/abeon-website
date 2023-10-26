@@ -6,7 +6,7 @@ import { ibmPlexSans, inter } from "./style/fonts";
 import "./style/globals.css";
 
 export const metadata: Metadata = {
-  title: "Abeon",
+  title: "Abeon - Cursos de transito",
   description: "Educação Digital",
 };
 
