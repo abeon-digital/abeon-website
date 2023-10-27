@@ -31,6 +31,7 @@ const containerClassName = tv({
 type SelectOption = {
   value: string;
   label: string;
+  disabled?: boolean;
 };
 
 type SelectProps = ComponentProps<"select"> &
@@ -98,7 +99,11 @@ export function Select({
           }}
         >
           {options.map((option) => (
-            <option key={option.value} value={option.value}>
+            <option
+              disabled={option?.disabled}
+              key={option.value}
+              value={option.value}
+            >
               <span className="py-4">{option.label}</span>
             </option>
           ))}
