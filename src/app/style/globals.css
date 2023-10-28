@@ -7,16 +7,12 @@
 body {
   @apply bg-white text-zinc-950;
 
-  font-family: var(--font-inter);
+  font-family: var(--font-odudo-mono);
 }
 
 @layer components {
-  .font-inter {
-    font-family: var(--font-inter);
-  }
-
-  .font-ibm-plex-sans {
-    font-family: var(--font-ibm-plex-sans);
+  .font-odudo-mono {
+    font-family: var(--font-odudo-mono);
   }
 }
 

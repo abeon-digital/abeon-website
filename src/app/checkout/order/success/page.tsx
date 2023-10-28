@@ -34,12 +34,12 @@ export default function OrderSuccessPage() {
         />
       ) : null}
       <header className="flex items-center justify-center w-full bg-zinc-100  py-12">
-        <h1 className="text-2xl uppercase font-semibold font-ibm-plex-sans">
+        <h1 className="text-2xl uppercase font-semibold font-odudo-mono">
           Pagamento concluído!
         </h1>
       </header>
       <section className="max-w-5xl w-full min-h-[calc(100vh-208px)] flex flex-col gap-4 items-center justify-center p-4 md:p-12 lg:p-24">
-        <p className="text-2xl font-semibold font-ibm-plex-sans max-w-md text-center mb-6">
+        <p className="text-2xl font-semibold font-odudo-mono max-w-md text-center mb-6">
           Você recebeu as instruções no seu e-mail! Por favor, verifique sua
           caixa de entrada ou spam para acessar o ambiente do curso!
         </p>

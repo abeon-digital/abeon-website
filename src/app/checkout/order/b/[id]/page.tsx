@@ -52,17 +52,17 @@ export default async function BoletoOrderPage({
   return (
     <main className="flex min-h-screen items-center flex-col bg-white  w-full">
       <header className="flex items-center justify-center w-full bg-zinc-100  py-12">
-        <h1 className="text-2xl uppercase font-semibold font-ibm-plex-sans">
+        <h1 className="text-2xl uppercase font-semibold font-odudo-mono">
           Pedido
         </h1>
       </header>
       <section className="p-4 md:p-12 lg:p-24 max-w-5xl w-full min-h-[calc(100vh-208px)] flex flex-col items-center justify-center">
         <div className="flex flex-col gap-4 items-center justify-center">
-          <h2 className="text-2xl font-semibold font-ibm-plex-sans max-w-md text-center mb-6">
+          <h2 className="text-2xl font-semibold font-odudo-mono max-w-md text-center mb-6">
             Efetue o pagamento do boleto e aguarde até 3 dias úteis para o
             pagamento ser processado
           </h2>
-          <small className="font-ibm-plex-sans text-base max-w-sm text-center">
+          <small className="font-odudo-mono text-base max-w-sm text-center">
             após o pagamento ser concluído, você receberá as instruções de login
             no seu e-mail
           </small>

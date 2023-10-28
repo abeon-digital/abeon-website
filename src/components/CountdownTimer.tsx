@@ -104,7 +104,7 @@ type TimeContainerProps = ComponentProps<"span"> & {};
 
 function TimeContainer({ children, ...props }: TimeContainerProps) {
   return (
-    <span {...props} className="font-ibm-plex-sans font-semibold text-lg">
+    <span {...props} className="font-odudo-mono font-semibold text-lg">
       {children}
     </span>
   );

@@ -22,7 +22,7 @@ export function PaymentExpirationSection({
           <span>⚠️ Tempo para pagamento expirado</span>
         ) : (
           <div className="flex flex-col items-center justify-center">
-            <small className="font-ibm-plex-sans text-base">Expira em </small>
+            <small className="font-odudo-mono text-base">Expira em </small>
             <CountdownTimer
               onExpire={() => setIsExpired(true)}
               targetDate={targetDate}

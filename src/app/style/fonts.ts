@@ -5,7 +5,7 @@ export const inter = Inter({ subsets: ["latin"] });
 export const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
-  variable: "--font-ibm-plex-sans",
+  variable: "--font-odudo-mono",
 });
 
 export const odudoMonoFont = localFont({

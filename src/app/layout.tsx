@@ -2,7 +2,7 @@ import { ApolloWrapper } from "@/providers/ApolloProvider";
 import type { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { ibmPlexSans, inter } from "./style/fonts";
+import { ibmPlexSans, odudoMonoFont } from "./style/fonts";
 import "./style/globals.css";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default function RootLayout({
   return (
     <html lang="pt">
       <body
-        className={`${inter.className} ${ibmPlexSans.variable} overflow-x-hidden`}
+        className={`${odudoMonoFont.className} ${ibmPlexSans.variable} overflow-x-hidden`}
       >
         <ApolloWrapper>{children}</ApolloWrapper>
         <ToastContainer
