@@ -71,8 +71,8 @@ export default function Home() {
           <hr className="mt-6 border-t-2 w-[50%] border-[#FF7A00]" />
           <div className="grid grid-cols-2 w-screen min-h-screen bg-[#e9e9e9]">
             <aside className="flex justify-end items-center">
-              <ul>
-                <li className="max-w-sm">
+              <div>
+                <div className="max-w-sm">
                   <div className="flex flex-row">
                     <span className="text-[#FF7A00] text-5xl">01.</span>
                     <h3 className="text-2xl mt-6">
@@ -88,8 +88,8 @@ export default function Home() {
                       Prêmio Pão de Açúcar.
                     </p>
                   </div>
-                </li>
-              </ul>
+                </div>
+              </div>
             </aside>
             <aside>
               <figure className="relative w-[75%] h-full ml-12">
@@ -98,8 +98,184 @@ export default function Home() {
                   src="/images/pages/home/companies-case.png"
                   layout="fill"
                   objectFit="contain"
+                  className="z-20"
                 />
               </figure>
+            </aside>
+          </div>
+          <div className="grid grid-cols-2 w-screen min-h-screen bg-white -mt-32">
+            <aside>
+              <figure className="relative w-[75%] h-full">
+                <Image
+                  alt="Companies cases"
+                  src="/images/pages/home/neural.png"
+                  layout="fill"
+                  objectFit="contain"
+                  className="z-20"
+                />
+              </figure>
+            </aside>
+            <aside className="flex justify-start items-center">
+              <div>
+                <div className="max-w-lg flex flex-col items-end">
+                  <div className="flex flex-row">
+                    <span className="text-[#FF7A00] text-5xl">02.</span>
+                    <h3 className="text-2xl mt-6">
+                      Neurociência aplicada ao seu aprendizado!
+                    </h3>
+                  </div>
+                  <div className="flex justify-end w-full">
+                    <p className="max-w-[430px] mt-6 text-lg">
+                      Oferecemos recursos didáticos exclusivos, como
+                      storytelling, neurociência da aprendizagem, heutagogia,
+                      mapas mentais, andragogia e design instrucional. Essas
+                      ferramentas potencializam seu aprendizado, tornando-o mais
+                      envolvente e eficaz.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+          <div className="grid grid-cols-2 relative w-screen min-h-screen -mt-48">
+            <figure className="absolute w-[90%] h-full top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+              <Image
+                alt="Companies cases"
+                src="/images/pages/home/third-benefit.png"
+                layout="fill"
+                objectFit="contain"
+                className="z-0"
+              />
+            </figure>
+            <aside className="flex justify-end items-center relative mr-16">
+              <div className="absolute">
+                <div className="max-w-sm text-white">
+                  <div className="flex flex-row">
+                    <span className="text-5xl">03.</span>
+                    <h3 className="text-2xl mt-6">
+                      Mais agilidade,menos burocracia!
+                    </h3>
+                  </div>
+                  <div className="flex justify-end">
+                    <p className="max-w-[310px] mt-6 text-lg">
+                      Nosso sistema e integrado ao DETRAN! Contamos com um time
+                      agil para resolver seu problema. garantindo que você ganhe
+                      tempo e aprimore a aprendizagem em todas as etapas!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+            <aside></aside>
+          </div>
+          <div className="grid grid-cols-2 w-screen min-h-screen -mt-36">
+            <aside>
+              <figure className="relative w-[75%] h-full">
+                <Image
+                  alt="Companies cases"
+                  src="/images/pages/home/people-smiling.png"
+                  layout="fill"
+                  objectFit="contain"
+                  className="z-20"
+                />
+              </figure>
+            </aside>
+            <aside className="flex justify-start items-center">
+              <div>
+                <div className="max-w-md flex flex-col items-end">
+                  <div className="flex flex-row">
+                    <span className="text-[#FF7A00] text-5xl">04.</span>
+                    <h3 className="text-2xl mt-6">Equipe multidisciplinar!</h3>
+                  </div>
+                  <div className="flex justify-start">
+                    <p className="max-w-[310px] mt-6 text-lg">
+                      Nossos cursos são cuidadosamente elaborados por uma equipe
+                      multidisciplinar de Especialistas, Mestres e Doutores,
+                      garantindo uma formação completa e atualizada. Conte com o
+                      conhecimentode profissionais altamente qualificados.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+          <div className="relative grid grid-cols-2 w-screen min-h-screen bg-[#e9e9e9] -mt-32">
+            <div className="absolute z-10 left-[10%] -bottom-14 h-full w-72">
+              <figure className="relative w-full h-full">
+                <Image
+                  alt="Companies cases"
+                  src="/images/pages/home/Verify.png"
+                  layout="fill"
+                  objectFit="contain"
+                  className="z-20"
+                />
+              </figure>
+            </div>
+            <aside className="flex justify-end items-center">
+              <div>
+                <div className="max-w-sm">
+                  <div className="flex flex-row">
+                    <span className="text-[#FF7A00] text-5xl">05.</span>
+                    <h3 className="text-2xl mt-6">
+                      Empresas que assinam embaixo!
+                    </h3>
+                  </div>
+                  <div className="flex justify-end">
+                    <p className="max-w-[310px] mt-6 text-lg">
+                      Todo esse trabalho traz parcerias com empresas de renome,
+                      que assinam embaixoe confirmam nossos resultados, como:
+                      Natura, Boticário, Votorantim, Walmart, Pão de Açúcar e
+                      Senai.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+            <aside>
+              <figure className="relative w-full h-full ml-4">
+                <Image
+                  alt="Companies cases"
+                  src="/images/pages/home/companies.png"
+                  layout="fill"
+                  objectFit="contain"
+                  className="z-20"
+                />
+              </figure>
+            </aside>
+          </div>
+          <div className="grid grid-cols-2 relative w-screen min-h-screen -mt-12">
+            <figure className="absolute w-screen h-full top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+              <Image
+                alt="Companies cases"
+                src="/images/pages/home/people.png"
+                layout="fill"
+                objectFit="contain"
+                className="z-0"
+              />
+            </figure>
+            <aside></aside>
+            <aside className="flex justify-start items-center relative mr-16">
+              <div className="absolute">
+                <div className="max-w-sm text-white">
+                  <div className="flex flex-row">
+                    <span className="text-5xl">06.</span>
+                    <h3 className="text-2xl mt-6">
+                      Ganhe um curso paraseu desenvolvimento à sua escolha!
+                    </h3>
+                  </div>
+                  <div className="flex justify-start">
+                    <p className="max-w-[310px] mt-6 text-lg">
+                      Ao adquirir qualquer curso da ABEON, você garante, sem
+                      nenhum custo adicional, um dos diversos cursos disponíveis
+                      que ajudarão em seu desenvolvimento profissional! Confira
+                      alguns dos cursos disponíveis: Assistente Administrativo
+                      financeiro Oratório e apresentações profissionais
+                      Recepcionista Treinamento de Vendas Venda Direta
+                      Estratégia de Vendas Fundamentos do Teleatendimento
+                    </p>
+                  </div>
+                </div>
+              </div>
             </aside>
           </div>
         </section>
