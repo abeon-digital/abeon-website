@@ -205,7 +205,7 @@ export default function Home() {
               <figure className="relative w-full h-full">
                 <Image
                   alt="Companies cases"
-                  src="/images/pages/home/Verify.png"
+                  src="/images/pages/home/verify.png"
                   layout="fill"
                   objectFit="contain"
                   className="z-20"
