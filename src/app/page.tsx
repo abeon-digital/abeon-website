@@ -1,5 +1,6 @@
 import { CoursePrice } from "@/components/CoursePrice";
 import { ValidateIdentificationForm } from "@/components/form/ValidateIdentificationForm";
+import { FooterCTA } from "@/components/pages/home/FooterCTA";
 import Image from "next/image";
 
 export default function Home() {
@@ -243,7 +244,7 @@ export default function Home() {
               </figure>
             </aside>
           </div>
-          <div className="grid grid-cols-2 relative w-screen min-h-screen -mt-12">
+          <div className="grid grid-cols-2 relative w-screen min-h-screen -mt-7">
             <figure className="absolute w-screen h-full top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
               <Image
                 alt="Companies cases"
@@ -254,16 +255,16 @@ export default function Home() {
               />
             </figure>
             <aside></aside>
-            <aside className="flex justify-start items-center relative mr-16">
+            <aside className="flex justify-start items-center relative ml-24">
               <div className="absolute">
-                <div className="max-w-sm text-white">
-                  <div className="flex flex-row">
-                    <span className="text-5xl">06.</span>
-                    <h3 className="text-2xl mt-6">
+                <div className="max-w-sm">
+                  <div className="flex flex-col">
+                    <span className="text-5xl text-[#FF7A00]">06.</span>
+                    <h3 className="text-2xl mt-6 text-[#4A4A4A]">
                       Ganhe um curso paraseu desenvolvimento à sua escolha!
                     </h3>
                   </div>
-                  <div className="flex justify-start">
+                  <div className="flex justify-start text-[#4A4A4A]">
                     <p className="max-w-[310px] mt-6 text-lg">
                       Ao adquirir qualquer curso da ABEON, você garante, sem
                       nenhum custo adicional, um dos diversos cursos disponíveis
@@ -277,6 +278,32 @@ export default function Home() {
                 </div>
               </div>
             </aside>
+          </div>
+          <div className="grid grid-cols-2 relative w-screen min-h-[139vh] mt-11">
+            <figure className="absolute w-full h-full">
+              <Image
+                alt="Companies cases"
+                src="/images/pages/home/footer.png"
+                layout="fill"
+                objectFit="contain"
+                className="z-0"
+              />
+            </figure>
+            <div className="w-screen absolute z-10 flex justify-center">
+              <div className="w-full max-w-4xl">
+                <p className="text-5xl text-[#FF7A00] mt-24 max-w-md font-semibold">
+                  A decisão mais fácil que você fará hoje!
+                </p>
+                <FooterCTA />
+              </div>
+            </div>
+            <div className="w-full min-h-[150px] absolute bottom-0 grid grid-cols-5">
+              <aside className="col-span-2"></aside>
+              <aside className="col-span-3 min-h-[50px] flex flex-col text-2xl text-white pl-16">
+                <small className="font-bold">@abeondigital</small>
+                <small>CNPJ 39.292.028/0001-85</small>
+              </aside>
+            </div>
           </div>
         </section>
       </main>
