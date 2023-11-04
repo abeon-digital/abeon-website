@@ -11,7 +11,7 @@ export function Header() {
             width={118}
             quality={100}
             alt="Logo ABEON"
-            src="/logo/abeon.png"
+            src="/logo/abeon-colorful.svg"
           />
         </Link>
         <Image
