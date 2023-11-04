@@ -10,7 +10,7 @@ export default function Home() {
         <Header />
         <section className="px-2 lg:px-7 w-full flex items-center justify-center">
           <div className="lg:min-h-screen grid grid-cols-1 lg:grid-cols-5 lg:grid-rows-none rounded-[2rem] bg-gradient-to-tr from-abeon-yellow to-abeon-orange w-full p-4 lg:p-16">
-            <aside className="h-full w-full col-span-1 py-8 lg:py-0 row-span-1 lg:col-span-3 flex flex-col items-center lg:items-start justify-start lg:justify-center gap-10 max-w-xl">
+            <aside className="h-full w-full col-span-1 py-8 lg:py-0 row-span-1 lg:col-span-3 flex flex-col items-center lg:items-start justify-start lg:justify-center gap-10 lg:max-w-xl">
               <div className="flex flex-col gap-4 items-center lg:items-start">
                 <small className="uppercase font-medium text-xs lg:text-sm h-12 rounded-full bg-black/10 flex items-center justify-between pr-3">
                   <Image
