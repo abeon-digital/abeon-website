@@ -2,7 +2,7 @@ import { ComponentProps } from "react";
 import { tv, VariantProps } from "tailwind-variants";
 
 const buttonClassName = tv({
-  base: "flex flex-row items-center justify-center h-14 w-[20rem] font-medium px-5 w-full lg:w-fit",
+  base: "flex flex-row items-center justify-center h-16 rounded-lg text-base font-semibold uppercase w-[20rem] font-medium px-5 w-full lg:w-fit",
   variants: {
     disabled: {
       true: "opacity-50 cursor-not-allowed",

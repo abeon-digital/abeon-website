@@ -8,7 +8,7 @@ import { useFormContext } from "react-hook-form";
 import { tv, VariantProps } from "tailwind-variants";
 
 const selectClassName = tv({
-  base: "w-full h-full focus:outline-none focus:ring-0 pr-8 h-14 appearance-none",
+  base: "w-full h-full focus:outline-none focus:ring-0 pr-8 h-16 appearance-none",
   variants: {
     leftIcon: {
       false: "pl-4",
@@ -74,7 +74,7 @@ export function Select({
           {label}
         </label>
       ) : null}
-      <div className="border relative border-zinc-300 flex flex-row items-center w-full">
+      <div className="border relative border-zinc-300 rounded-lg flex flex-row items-center w-full">
         {StartIcon ? (
           <label
             className="h-full w-full max-w-[2.75rem] grid place-items-center"

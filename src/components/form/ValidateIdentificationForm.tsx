@@ -3,18 +3,20 @@
 import { ValidateStudentDocument } from "@/gql/graphql";
 import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ComponentProps, useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { tv } from "tailwind-variants";
 import { z } from "zod";
+import { CoursePrice } from "../CoursePrice";
 import { Button } from "../common/Button";
 import { Input } from "../common/Input";
 import { Select } from "../common/Select";
 
 const formClassName = tv({
-  base: "p-8 bg-white rounded-md lg:min-w-[24rem]",
+  base: "bg-white rounded-2xl w-full h-full flex flex-col items-center justify-center lg:max-w-xl gap-10 p-4 lg:p-8 py-12",
 });
 
 const validateIdentificationFormValidation = z.object({
@@ -91,7 +93,8 @@ export function ValidateIdentificationForm({
       {...props}
     >
       <FormProvider {...subscribe}>
-        <fieldset className="grid gap-2">
+        <CoursePrice />
+        <fieldset className="grid gap-6 w-full">
           <Select
             label="Estado"
             rootClassName="items-start"
@@ -128,9 +131,16 @@ export function ValidateIdentificationForm({
             wrapperClassName="w-full"
           />
         </fieldset>
-        <Button loading={isSubmitting} className="mt-9 lg:w-full flex-1">
+        <Button loading={isSubmitting} className="lg:w-full">
           Matricular agora
         </Button>
+        <figure className="relative h-6 w-[300px]">
+          <Image
+            src="/icons/payment-methods.svg"
+            layout="fill"
+            alt="Payment methods"
+          />
+        </figure>
       </FormProvider>
     </form>
   );

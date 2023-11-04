@@ -8,7 +8,7 @@ import InputMask, { Props } from "react-input-mask";
 import { tv, VariantProps } from "tailwind-variants";
 
 const inputClassName = tv({
-  base: "w-full h-full focus:outline-none focus:ring-0 pr-4 h-14",
+  base: "w-full h-full focus:outline-none focus:ring-0 pr-4 h-16",
   variants: {
     leftIcon: {
       false: "pl-4",
@@ -25,7 +25,7 @@ const inputClassName = tv({
 });
 
 const inputWrapperClasName = tv({
-  base: "border border-zinc-300  flex flex-row items-center",
+  base: "border border-zinc-300 rounded-lg flex flex-row items-center",
 });
 
 const containerClassName = tv({

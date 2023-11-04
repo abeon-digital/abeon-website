@@ -13,27 +13,35 @@ export function CoursePrice() {
     },
   } = useSuspenseQuery(GetProductInfoDocument);
 
+  const lastPrice =
+    parseFloat(productInfo?.promoLastPrice.replace(/[^0-9,-]+/g, "")) ?? 0;
+  const price = productInfo.value;
+  const priceDifference = lastPrice - price;
+  const percentDiscount = Math.round((priceDifference / lastPrice) * 100);
+
   return (
-    <div className="p-4 bg-white text-lg rounded-lg drop-shadow-md text-zinc-950 max-w-sm">
-      <p>
+    <div className="h-12 bg-black rounded-full flex items-center text-base text-white px-4">
+      <strong className="font-normal">
         {productInfo.promoLastPrice ? (
           <>
             de{" "}
-            <span className="line-through text-zinc-600 font-semibold">
-              {productInfo.promoLastPrice}
+            <span className="line-through text-red-400">
+              <span className="text-zinc-300 font-medium">
+                {productInfo.promoLastPrice}
+              </span>
             </span>{" "}
           </>
         ) : null}
-        por{" "}
-        <span className="text-orange-500 font-bold text-2xl">
+        por {!productInfo.promoLastPrice ? <> apenas </> : null}
+        <span className="font-medium">
           {formatCurrencyBrazilianReal(productInfo.value)}
         </span>{" "}
-        no boleto ou PIX ou até{" "}
-        <span className="text-orange-500 font-bold text-2xl underline">
-          {productInfo.maxInstallmentCount}x
-        </span>{" "}
-        <span className="text-orange-500 font-bold">sem juros</span> no cartão
-      </p>
+        {productInfo.promoLastPrice ? (
+          <span className="font-medium text-green-300">
+            {percentDiscount}% OFF
+          </span>
+        ) : null}
+      </strong>
     </div>
   );
 }

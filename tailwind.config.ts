@@ -9,7 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        "strong-yellow": "#FFDC00",
+        abeon: {
+          yellow: "#FAD44D",
+          orange: "#F89132",
+        },
+      },
+      screens: {
+        "3xl": "1920px",
       },
     },
   },
