@@ -3,15 +3,15 @@ import Link from "next/link";
 
 export function Header() {
   return (
-    <header className="w-full bg-white flex items-center justify-center px-4">
+    <header className="h-24 w-full bg-white flex items-center justify-center px-4">
       <nav className="py-5 max-w-5xl flex flex-1 items-center justify-between">
         <Link href="/">
           <Image
-            height={40}
-            width={90}
+            height={52}
+            width={118}
             quality={100}
             alt="Logo ABEON"
-            src="/logo/abeon.svg"
+            src="/logo/abeon-colorful.svg"
           />
         </Link>
         <Image
@@ -19,7 +19,7 @@ export function Header() {
           width={169}
           quality={100}
           alt="Logo SENATRAN"
-          src="/logo/senatran.svg"
+          src="/logo/homologado-senatran.svg"
         />
       </nav>
     </header>
