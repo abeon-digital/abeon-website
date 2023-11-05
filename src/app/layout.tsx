@@ -7,7 +7,7 @@ import "./style/globals.css";
 
 export const metadata: Metadata = {
   title: "Abeon - Cursos de transito",
-  description: "Educação Digital",
+  description: "Curso on-line de reciclagem de CNH - EAD",
 };
 
 export default function RootLayout({
