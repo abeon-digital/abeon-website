@@ -45,7 +45,7 @@ export function SelectInstallments({
                 Parcelas
               </label>
             ) : null}
-            <Listbox.Button className="relative w-full focus:outline-none focus:ring-0 h-14 border border-zinc-300  flex flex-row items-center px-4">
+            <Listbox.Button className="relative w-full focus:outline-none focus:ring-0 border border-zinc-300 rounded-lg h-16 flex flex-row items-center px-4">
               <div className="flex flex-1 max-w-[92%] md:max-w-[94%] flex-row justify-between items-center">
                 <div>
                   <span className="block truncate">
@@ -71,7 +71,7 @@ export function SelectInstallments({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto py-1 border bg-white border-zinc-300   text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+            <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto py-3 border bg-white border-zinc-300 rounded-lg text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
               {options.map((option, optionIndex) => (
                 <Listbox.Option
                   key={optionIndex}
