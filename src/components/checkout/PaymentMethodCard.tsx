@@ -7,7 +7,7 @@ import PixIcon from "../../../public/icons/pix.svg";
 import { Radio } from "../form/Radio";
 
 const labelClassName = tv({
-  base: "flex flex-col md:flex-row items-center justify-between p-5 md:p-3 border border-zinc-300  cursor-pointer",
+  base: "flex flex-col md:flex-row items-center justify-between p-5 md:p-3 border border-zinc-300 rounded-lg cursor-pointer",
   variants: {
     checked: {
       true: "bg-zinc-200 ",
