@@ -57,6 +57,53 @@ export default function Home() {
             title="Escolha a Abeon"
           />
         </section>
+        <section className="pt-6 pb-24 w-full">
+          <Carousel
+            items={STUDENT_STEPS_CAROUSEL_ITEMS}
+            title="Recupere sua CNH"
+          />
+        </section>
+        <footer className="w-full">
+          <hr className="h-1 bg-zinc-300 w-full" />
+          <div className="w-full flex flex-col items-center justify-center gap-14 py-11">
+            <Image
+              src="/logo/abeon-black.svg"
+              height={53}
+              width={119}
+              alt="Abeon logo"
+            />
+            <address className="flex flex-col lg:flex-row items-start lg:items-center gap-4 lg:gap-14 mb-10 lg:mb-0">
+              <div className="flex items-center gap-4">
+                <div className="min-h-[42px] min-w-[42px] bg-zinc-100 rounded-full flex items-center justify-center">
+                  <Image
+                    src="/icons/location.svg"
+                    alt="Location icon"
+                    height={24}
+                    width={24}
+                  />
+                </div>
+                <small className="font-normal not-italic text-base">
+                  Curitiba - PR
+                </small>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="min-h-[42px] min-w-[42px] bg-zinc-100 rounded-full flex items-center justify-center">
+                  <Image
+                    src="/icons/at-sign.svg"
+                    alt="At sign icon"
+                    height={24}
+                    width={24}
+                  />
+                </div>
+                <a href="mailto:suporte@abeon.com.br">
+                  <small className="font-normal not-italic text-base">
+                    suporte@abeon.com.br
+                  </small>
+                </a>
+              </div>
+            </address>
+          </div>
+        </footer>
       </main>
     </>
   );
@@ -82,5 +129,28 @@ const CHOOSE_ABEON_CAROUSEL_ITEMS: CarouselItem[] = [
     icon: "chat.svg",
     title: "Atendimento personalizado",
     content: "Tutores especializados para esclarecer suas dúvidas",
+  },
+];
+
+const STUDENT_STEPS_CAROUSEL_ITEMS: CarouselItem[] = [
+  {
+    icon: "click.svg",
+    title: "Consultar",
+    content: "Verifique se está apto para fazer o curso",
+  },
+  {
+    icon: "rocket.svg",
+    title: "Matricular-se",
+    content: "Preencha os dados e matricule-se no curso",
+  },
+  {
+    icon: "play-outlined.svg",
+    title: "Estudar",
+    content: "Prepare-se para a prova do DETRAN",
+  },
+  {
+    icon: "paper.svg",
+    title: "Agendar a prova",
+    content: "Agende a sua prova e recupere sua CNH",
   },
 ];
