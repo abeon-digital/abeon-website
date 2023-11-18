@@ -95,9 +95,9 @@ export default function Home() {
                     width={24}
                   />
                 </div>
-                <a href="mailto:suporte@abeon.com.br">
+                <a href="mailto:contato@abeon.com.br">
                   <small className="font-normal not-italic text-base">
-                    suporte@abeon.com.br
+                    contato@abeon.com.br
                   </small>
                 </a>
               </div>
