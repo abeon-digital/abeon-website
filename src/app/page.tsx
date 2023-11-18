@@ -1,4 +1,4 @@
-import { PlayButton } from "@/components/PlayButton";
+import { VimeoVideoModal } from "@/components/VideoModal";
 import { Carousel, CarouselItem } from "@/components/common/Carousel";
 import { ValidateIdentificationForm } from "@/components/form/ValidateIdentificationForm";
 import { Header } from "@/components/pages/home/Nav";
@@ -27,7 +27,7 @@ export default function Home() {
                 </h2>
               </div>
               <div className="flex flex-col lg:flex-row gap-8 items-center">
-                <PlayButton label="Conheça a Abeon" content="Aperte o Play!" />
+                <VimeoVideoModal videoId="885943951" />
                 <div className="flex flex-col items-center lg:items-start gap-2">
                   <figure className="relative h-5 w-[130px]">
                     <Image
