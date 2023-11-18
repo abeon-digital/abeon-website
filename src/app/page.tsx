@@ -1,4 +1,5 @@
 import { PlayButton } from "@/components/PlayButton";
+import { Carousel, CarouselItem } from "@/components/common/Carousel";
 import { ValidateIdentificationForm } from "@/components/form/ValidateIdentificationForm";
 import { Header } from "@/components/pages/home/Nav";
 import Image from "next/image";
@@ -50,7 +51,36 @@ export default function Home() {
             </aside>
           </div>
         </section>
+        <section className="py-24 w-full">
+          <Carousel
+            items={CHOOSE_ABEON_CAROUSEL_ITEMS}
+            title="Escolha a Abeon"
+          />
+        </section>
       </main>
     </>
   );
 }
+
+const CHOOSE_ABEON_CAROUSEL_ITEMS: CarouselItem[] = [
+  {
+    icon: "laptop-white.svg",
+    title: "EAD",
+    content: "Estude pelo computador, tablet ou celular",
+  },
+  {
+    icon: "bolt.svg",
+    title: "Agilidade",
+    content: "Finalize o curso em 4 dias",
+  },
+  {
+    icon: "verified.svg",
+    title: "Disponibilidade",
+    content: "Plataforma disponível 24 horas por dia e 7 dias por semana",
+  },
+  {
+    icon: "chat.svg",
+    title: "Atendimento personalizado",
+    content: "Tutores especializados para esclarecer suas dúvidas",
+  },
+];
