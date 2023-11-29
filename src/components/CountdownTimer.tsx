@@ -46,7 +46,7 @@ export function CountdownTimer({ targetDate, onExpire }: CountdownTimerProps) {
 
     const { status } = data.getUniqueCharge.charge;
 
-    const successStatuses = ["CONFIRMED", "RECEIVED_IN_CASH"];
+    const successStatuses = ["CONFIRMED", "RECEIVED_IN_CASH", "RECEIVED"];
 
     if (successStatuses.includes(status)) {
       router.push("/checkout/order/success");
