@@ -148,6 +148,7 @@ export function ValidateIdentificationForm({
 
 const STATES = {
   RS: "Rio Grande do Sul",
+  SC: "Santa Catarina",
 };
 
 const COURSES: Record<string, { label: string; disabled?: boolean }> = {
