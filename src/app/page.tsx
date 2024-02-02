@@ -76,14 +76,27 @@ export default function Home() {
               <div className="flex items-center gap-4">
                 <div className="min-h-[42px] min-w-[42px] bg-zinc-100 rounded-full flex items-center justify-center">
                   <Image
-                    src="/icons/location.svg"
-                    alt="Location icon"
+                    src="/icons/whatsapp.svg"
+                    alt="WhatsApp icon"
                     height={24}
                     width={24}
                   />
                 </div>
                 <small className="font-normal not-italic text-base">
-                  Curitiba - PR
+                  41 9 9283-7570
+                </small>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="min-h-[42px] min-w-[42px] bg-zinc-100 rounded-full flex items-center justify-center">
+                  <Image
+                    src="/icons/verified-black.svg"
+                    alt="Verified icon"
+                    height={24}
+                    width={24}
+                  />
+                </div>
+                <small className="font-normal not-italic text-base">
+                  39.292.028/0001-85
                 </small>
               </div>
               <div className="flex items-center gap-4">
