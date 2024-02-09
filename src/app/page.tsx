@@ -27,7 +27,7 @@ export default function Home() {
                 </h2>
               </div>
               <div className="flex flex-col lg:flex-row gap-8 items-center">
-                <VimeoVideoModal videoId="884571506" />
+                <VimeoVideoModal videoId="911552490" />
                 <div className="flex flex-col items-center lg:items-start gap-2">
                   <figure className="relative h-5 w-[130px]">
                     <Image
