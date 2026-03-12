@@ -21,7 +21,7 @@ const formClassName = tv({
 
 const validateIdentificationFormValidation = z.object({
   identification: z.string(),
-  state: z.string().default("RS"),
+  state: z.string().default("SC"),
   course: z.string().default("Reciclagem"),
 });
 
