@@ -147,7 +147,7 @@ export function ValidateIdentificationForm({
 }
 
 const STATES = {
-  RS: "Rio Grande do Sul",
+  //RS: "Rio Grande do Sul",
   SC: "Santa Catarina",
 };
 
