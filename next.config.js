@@ -30,8 +30,8 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/curso-de-reciclagem-cnh-online/sc',
-        destination: '/',
+        source: '/:path*',
+        destination: 'https://abeoncursos.com.br/curso-reciclagem-santa-catarina/',
         permanent: true,
       },
     ]
